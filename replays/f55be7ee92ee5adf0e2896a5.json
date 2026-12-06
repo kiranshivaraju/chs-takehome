@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "translate",
+ "response": {
+  "id": "gen-1796460564-PzrdyL71MnivfZFEFzdL",
+  "object": "chat.completion",
+  "created": 1796460564,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "provisioned",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\"text\":\"नमस्ते Ravi Demo, आपके संदेश के लिए धन्यवाद। मैंने इसे अत्यावश्यक के रूप में चिह्नित कर दिया है और अपनी टीम को भेज दिया है (टिकट [[IDA]])। एक डिस्पैचर जल्द से जल्द आपसे संपर्क करेगा।\"}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a1/J8a+Bd36bW3EOi2i5lsHHWDE9Anc9PpdXGabxgScW3HPKYBEoas7oKh4JUDl3HKvwoASkB+XFgtyysNbMuccItXLHQde9UJiJDNz4k0dcWLtkf7HSQEKwU23Qf0Jjy1RyI4Tu3rLklvvQC3AAFAY029m6oieGUzp/njSjgHp1iB4t.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 162,
+   "completion_tokens": 51,
+   "total_tokens": 213,
+   "cost": 0.00031275,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00031275,
+    "upstream_inference_prompt_cost": 0.0001215,
+    "upstream_inference_completions_cost": 0.00019125
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

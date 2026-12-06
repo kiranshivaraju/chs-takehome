@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning triage review</title>
+<style>
+  :root { --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea; --bg:#f4f6f9; --card:#fff; --blue:#1f6feb;
+          --low:#b42318; --high:#7a2e98; --ok:#1a7f37; --amber:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  header h1 { font-size:17px; margin:0; }
+  .sub { color:var(--muted); font-size:12px; }
+  .spacer { flex:1; }
+  input, textarea, select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  button { background:var(--blue); color:#fff; border:0; border-radius:6px; padding:7px 11px; cursor:pointer; font-size:13px; }
+  button.ghost { background:#fff; color:var(--blue); border:1px solid var(--blue); }
+  button.danger { background:#fff; color:var(--low); border:1px solid var(--low); }
+  button:disabled { opacity:.5; cursor:default; }
+  .tiles { display:flex; flex-wrap:wrap; gap:10px; padding:12px 16px 0; }
+  .tile { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 14px; min-width:200px; }
+  .tile b { display:block; font-size:18px; }
+  .tile.low b { color:var(--low); } .tile.high b { color:var(--high); }
+  .wrap { display:grid; grid-template-columns: minmax(380px, 44%) 1fr; gap:12px; padding:12px 16px 40px; }
+  @media (max-width: 980px) { .wrap { grid-template-columns: 1fr; } }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .filters { display:flex; gap:6px; flex-wrap:wrap; padding:8px; border-bottom:1px solid var(--line); align-items:center; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); font-weight:600; background:#fafbfc; position:sticky; top:0; }
+  tr.row { cursor:pointer; } tr.row:hover { background:#f3f7ff; } tr.row.sel { background:#e8f0fe; }
+  .num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .chip { display:inline-block; font-size:11px; border-radius:10px; padding:1px 7px; background:#eef1f5; white-space:nowrap; }
+  .chip.too.low, .chip.lowdir { background:#fde8e7; color:var(--low); }
+  .chip.highdir { background:#f3e8f8; color:var(--high); }
+  .chip.urg-high { background:#fde8e7; color:var(--low); } .chip.urg-medium { background:#fff3d6; color:var(--amber); }
+  .chip.st-approved, .chip.st-edited { background:#dff3e4; color:var(--ok); } .chip.st-rejected { background:#fde8e7; color:var(--low); }
+  .chip.ai { background:#e1ecff; color:#1747a6; } .chip.tpl { background:#fff3d6; color:var(--amber); }
+  #detail { padding:14px 16px; }
+  #detail h2 { font-size:16px; margin:0 0 6px; }
+  #detail h3 { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:16px 0 6px; }
+  .kv { display:grid; grid-template-columns:150px 1fr; gap:4px 10px; }
+  .kv div:nth-child(odd) { color:var(--muted); }
+  .box { border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:6px 0; background:#fbfcfd; }
+  .box.ai { border-color:#bcd3ff; background:#f5f9ff; }
+  .box.warn { border-color:#f0c36d; background:#fffaf0; }
+  .wo label { display:block; font-size:12px; color:var(--muted); margin-top:6px; }
+  .wo textarea, .wo input { width:100%; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+  ul { margin:4px 0; padding-left:18px; }
+  .small { font-size:12px; }
+  a.link { color:var(--blue); cursor:pointer; }
+  .scroll { max-height:calc(100vh - 260px); overflow:auto; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Morning triage: review the draft work orders</h1>
+    <div class="sub" id="meta">Loading…</div></div>
+  <div class="spacer"></div>
+  <label class="sub">Reviewer <input id="who" size="12" onchange="save('who', this.value)"></label>
+  <button class="ghost" onclick="runTriage()" id="runBtn">Run triage</button>
+  <button class="ghost" onclick="exportApproved()">Export approved</button>
+  <a class="sub" href="/files/morning_summary.md" target="_blank">morning_summary.md</a>
+</header>
+<div class="tiles" id="tiles"></div>
+<div class="wrap">
+  <div class="panel">
+    <div class="filters">
+      <select id="fStatus" onchange="renderList()"><option value="">All items</option><option>pending</option><option>approved</option><option>rejected</option></select>
+      <select id="fOwner" onchange="renderList()"><option value="">All owners</option><option>site team</option><option>developer</option><option>plant operator</option></select>
+      <span class="sub" id="progress"></span>
+    </div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Item</th><th class="num">AED/night</th><th class="num">AED so far</th><th>Owner</th><th>Review</th></tr></thead><tbody id="list"></tbody></table></div>
+  </div>
+  <div class="panel" id="detail"><div class="sub">Pick an item on the left.</div></div>
+</div>
+<script>
+let T = null, sel = null;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const aed = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+const load = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+document.getElementById('who').value = load('who', 'analyst');
+const status = id => (T.decisions[id] || {}).status || 'pending';
+const stChip = s => `<span class="chip ${s.startsWith('approved') ? (s.includes('edited') ? 'st-edited' : 'st-approved') : s === 'rejected' ? 'st-rejected' : ''}">${esc(s)}</span>`;
+const dirChip = d => `<span class="chip ${d === 'too low' ? 'lowdir' : d === 'too high' ? 'highdir' : ''}">${esc(d === 'unaffected' ? 'no bill effect' : 'bill ' + d)}</span>`;
+
+async function refresh(keep = true) {
+  const r = await fetch('/api/triage');
+  if (!r.ok) { document.getElementById('meta').textContent = (await r.json()).detail; return; }
+  T = await r.json();
+  const c = T.counts, t = T.totals;
+  document.getElementById('meta').textContent = `Night of ${T.night} · ${c.flags} flags on ${c.meters} meters → ${c.items} items (${c.groups} groups, ${c.singles} single meters) · ${c.ai_written} work orders drafted by AI · generated ${T.generated_at} (${T.llm_mode}) · nothing is sent from this page`;
+  const tile = (cls, title, v, note) => `<div class="tile ${cls}">${title}<b>AED ${aed(v[0])} a night</b><span class="sub">AED ${aed(v[1])} so far · ${note}</span></div>`;
+  const byId = Object.fromEntries(T.items.map(x => [x.item_id, x]));
+  document.getElementById('tiles').innerHTML =
+    tile('low', 'Revenue lost unless checked', t.lost_unless_checked, 'billed as recorded') +
+    tile('', 'Held or estimated bills', t.held_or_estimated, 'cash delayed; lost only if the estimate is wrong') +
+    tile('', 'Delayed: frozen readings', t.delayed_frozen, 'catch up on the next fresh reading') +
+    tile('high', 'Residents over-billed', t.overbilled, 'refund risk') +
+    `<div class="tile">No bill effect<b>${t.no_bill_effect_items} items</b><span class="sub">listed last; still need fixing</span></div>` +
+    ((T.data_notes || []).length ? `<div class="tile" style="flex-basis:100%"><b style="font-size:14px">Problems in tonight's files</b><ul class="small">${T.data_notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '') +
+    (T.hold_before_billing.length ? `<div class="tile high" style="flex-basis:100%"><b style="font-size:14px">Hold before the billing run</b> (a running total went down: billed as-is, the resident gets a credit)<ul class="small">${T.hold_before_billing.map(h => `<li><a class="link" onclick="show('${h.item_id}')">${esc(h.summary)}</a>: credit of AED ${aed(Math.abs(h.credit_if_billed_aed))} if billed as-is</li>`).join('')}</ul></div>` : '') +
+    (T.release_after_check.length ? `<div class="tile" style="flex-basis:100%"><b style="font-size:14px">Held bills probably safe to release after a quick check</b> (${T.release_after_check.length} meters, about AED ${aed(T.release_after_check.reduce((a, x) => a + x.aed_per_night, 0))} a night): High-severity flags whose energy still matches the meter's history<ul class="small">${T.release_after_check.map(x => `<li><a class="link" onclick="show('${x.item_id}')">${esc(x.unit)}</a> (${esc(x.rule)}): ${esc(x.why)}</li>`).join('')}</ul></div>` : '') +
+    (T.urgent_no_bill_effect.length ? `<div class="tile low" style="flex-basis:100%">Urgent, but no effect on the bill: ${T.urgent_no_bill_effect.map(i => `<a class="link" onclick="show('${i}')">${esc(byId[i].summary)}</a> (${esc(byId[i].owner)}): ${esc(byId[i].urgency_reason)}`).join('<br>')}</div>` : '') +
+    (T.patterns.length ? `<div class="tile" style="flex-basis:100%"><b style="font-size:14px">Patterns worth a look</b><ul class="small">${T.patterns.map(p => `<li>${esc(p.text)} · ${p.items.map(i => `<a class="link" onclick="show('${i}')">${esc(i)}</a>`).join(', ')}</li>`).join('')}</ul></div>` : '');
+  renderList();
+  if (keep && sel) show(sel); else if (T.items.length) show(T.items[0].item_id);
+}
+function renderList() {
+  const fs = document.getElementById('fStatus').value, fo = document.getElementById('fOwner').value;
+  const done = T.items.filter(x => status(x.item_id) !== 'pending').length;
+  document.getElementById('progress').textContent = `${done} of ${T.items.length} reviewed`;
+  document.getElementById('list').innerHTML = T.items.filter(x => (!fs || status(x.item_id).startsWith(fs)) && (!fo || x.owner === fo)).map(x => `
+    <tr class="row ${x.item_id === sel ? 'sel' : ''}" onclick="show('${x.item_id}')">
+      <td>${x.rank}</td>
+      <td>${esc(x.summary)}<br><span class="chip urg-${x.urgency}">${esc(x.urgency)}</span> ${dirChip(x.money.direction)} ${x.kind !== 'single' ? `<span class="chip">${esc(x.label)}</span>` : ''}</td>
+      <td class="num">${aed(x.money.aed_per_night)}</td><td class="num">${aed(x.money.aed_so_far)}</td>
+      <td>${esc(x.owner)}</td><td>${stChip(status(x.item_id))}</td></tr>`).join('');
+}
+function show(id) {
+  sel = id; renderList();
+  const x = T.items.find(i => i.item_id === id), d = T.decisions[id] || {status:'pending', history:[]}, m = x.money;
+  const ai = x.ai ? x.ai.cause_judgement : null;
+  const wo = d.work_order || x.work_order;
+  document.getElementById('detail').innerHTML = `
+    <h2>${x.rank}. ${esc(x.summary)}</h2>
+    <div><span class="chip urg-${x.urgency}">urgency: ${esc(x.urgency)}</span> ${dirChip(m.direction)} <span class="chip">${esc(x.owner)}${x.also_owner ? ' → ' + esc(x.also_owner) : ''}</span> ${stChip(d.status)}</div>
+    <h3>Money</h3>
+    <div class="kv"><div>At risk</div><div><b>AED ${aed(m.aed_per_night)} a night, AED ${aed(m.aed_so_far)} so far</b> ${m.revenue_note ? '<br>' + esc(m.revenue_note) : ''}</div>
+      <div>Bill status</div><div>${esc(m.status.join('; '))}</div><div>Method</div><div>${esc(m.methods.join('; '))}</div></div>
+    <details ${x.meters.length <= 4 ? 'open' : ''}><summary class="sub">Per meter (${x.meters.length})</summary>
+      <table class="small"><tr><th>Unit</th><th>Floor</th><th>Gateway</th><th>Rules</th><th>Fault since</th><th>Nights</th><th class="num">Recorded</th><th class="num">Estimate</th><th class="num">AED/night</th></tr>
+      ${x.meters.map(mm => `<tr><td>${esc(mm.unit)}</td><td>${mm.floor}</td><td>${esc(mm.gateway)}</td><td>${esc(mm.rules.join('+'))}</td><td>${esc(mm.fault_since || '-')}</td><td>${esc(mm.nights)}</td>
+        <td class="num">${mm.recorded_kwh_per_night ?? '-'}</td><td class="num">${mm.estimated_kwh_per_night ?? '-'}</td><td class="num">${aed(mm.aed_per_night)}</td></tr>
+        ${mm.notes.length ? `<tr><td colspan="9" class="sub">${esc(mm.notes.join(' · '))}</td></tr>` : ''}`).join('')}</table></details>
+    <h3>Cause</h3>
+    <div class="box"><b>From the rule table:</b> ${esc(x.cause)}<br><span class="sub">Confidence: ${esc(x.confidence)} (${esc(x.confidence_note)})</span></div>
+    ${ai ? `<div class="box ai"><b>AI suggestion (not verified):</b> ${esc(ai.cause)}: ${esc(ai.why)}
+      ${x.ai.possible_link ? `<br><b>Possible link:</b> <a class="link" onclick="show('${esc(x.ai.possible_link.item_id)}')">${esc(x.ai.possible_link.item_id)}</a>: ${esc(x.ai.possible_link.why)}` : ''}</div>` : '<div class="box warn">No AI suggestion (AI unavailable for this item).</div>'}
+    <h3>Evidence</h3>
+    <ul>${x.evidence.map(e => `<li>${esc(e)}</li>`).join('') || '<li class="sub">single meter: see its readings above</li>'}</ul>
+    ${x.also_seen_as.length ? `<div class="sub">Also matched: ${esc(x.also_seen_as.join(', '))}</div>` : ''}
+    ${x.extra_problems.length ? `<div class="box warn"><b>Second problems the group's cause does not explain:</b><ul>${x.extra_problems.map(p => `<li>${esc(p.unit)} ${esc(p.rule)}: ${esc(p.cause)} (${esc(p.owner)})</li>`).join('')}</ul></div>` : ''}
+    ${x.removed_from_group.length ? `<div class="box warn"><b>Taken out of this group:</b><ul>${x.removed_from_group.map(r => `<li>${esc(r.meter_id)}: ${esc(r.reason)}</li>`).join('')}</ul></div>` : ''}
+    ${x.data_notes.length ? `<div class="box warn"><b>Data notes:</b><ul>${x.data_notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
+    ${x.nearby_items.length ? `<div class="sub">Nearby (same gateway or floor, flagged close in time): ${x.nearby_items.map(n => `<a class="link" onclick="show('${esc(n.item_id)}')">${esc(n.summary)}</a>`).join(' · ')}</div>` : ''}
+    <h3>Draft work order <span class="chip ${x.work_order_source === 'ai' ? 'ai' : 'tpl'}">${x.work_order_source === 'ai' ? 'written by AI, fact-checked' : 'template (code)'}</span></h3>
+    ${x.rejected.length ? `<div class="box warn">AI text not used: ${esc(x.rejected.join('; '))}</div>` : ''}
+    <div class="wo">
+      <label>To</label><input id="wo_to" value="${esc(wo.to)}">
+      <label>Title</label><input id="wo_title" value="${esc(wo.title)}">
+      <label>What to check</label><textarea id="wo_what_to_check" rows="4">${esc(wo.what_to_check)}</textarea>
+      <label>Where</label><textarea id="wo_where" rows="2">${esc(wo.where)}</textarea>
+      <label>Why it matters</label><textarea id="wo_why_it_matters" rows="2">${esc(wo.why_it_matters)}</textarea>
+      <label>Urgency</label><input id="wo_urgency" value="${esc(wo.urgency)}">
+    </div>
+    <div class="actions">
+      <button onclick="decide('approve')">Approve as drafted</button>
+      <button class="ghost" onclick="decide('edit')">Save my edits and approve</button>
+      <input id="note" placeholder="Reason (needed to reject)" size="26">
+      <button class="danger" onclick="decide('reject')">Reject</button>
+      ${d.status !== 'pending' ? `<button class="ghost" onclick="decide('reopen')">Reopen</button>` : ''}
+    </div>
+    <div id="msg" class="sub"></div>
+    ${d.history.length ? `<h3>History</h3><ul class="small">${d.history.map(h => `<li>${esc(h.at)} · <b>${esc(h.who)}</b> · ${esc(h.action)}${h.note ? ' · ' + esc(h.note) : ''}${h.warnings.length ? ' · ⚠ ' + esc(h.warnings.join('; ')) : ''}</li>`).join('')}</ul>` : ''}`;
+}
+async function decide(action) {
+  const wo = {}; for (const k of ['to','title','what_to_check','where','why_it_matters','urgency']) wo[k] = document.getElementById('wo_' + k).value;
+  const r = await fetch(`/api/items/${encodeURIComponent(sel)}/decision`, {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({who: document.getElementById('who').value, action, note: document.getElementById('note').value, work_order: wo})});
+  const j = await r.json();
+  if (!r.ok) { document.getElementById('msg').textContent = j.detail; return; }
+  await refresh();
+  const m = [];
+  if (action === 'approve' && j.action === 'edit') m.push('You changed the text, so this was saved as an edited approval, not "as drafted".');
+  if (j.warnings && j.warnings.length) m.push('⚠ Your text ' + j.warnings.join('; '));
+  document.getElementById('msg').textContent = m.join(' ');
+}
+async function runTriage() {
+  const b = document.getElementById('runBtn'); b.disabled = true; b.textContent = 'Running… (about a minute)';
+  const r = await fetch('/api/run', {method:'POST'}); const j = await r.json();
+  b.disabled = false; b.textContent = 'Run triage';
+  if (!r.ok) { alert(j.detail); return; }
+  refresh(false);
+}
+async function exportApproved() {
+  const r = await fetch('/api/export', {method:'POST'}); const j = await r.json();
+  const n = Object.values(j.work_orders).reduce((a, v) => a + v.length, 0);
+  document.getElementById('meta').textContent = `Exported ${n} approved work orders to work_orders_approved.json (not sent). ` + document.getElementById('meta').textContent;
+  window.open('/files/work_orders_approved.json', '_blank');
+}
+refresh(false);
+</script>
+</body>
+</html>

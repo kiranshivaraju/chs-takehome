@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "partb_item",
+ "response": {
+  "id": "gen-1796556183-288gigzEIqgt3Supr7mS",
+  "object": "chat.completion",
+  "created": 1796556183,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\"cause_judgement\": {\"cause\": \"meter replaced or reset\", \"why\": \"The meter triggered rule R2 because its running total reset to zero, indicating it was swapped or its memory was cleared.\"}, \"shared\": null, \"possible_link\": {\"item_id\": null, \"why\": null}, \"work_order\": {\"to\": \"site team\", \"title\": \"Check reset or replaced meter MTR-A0702\", \"what_to_check\": \"Record the old meter's final reading and the new meter's start reading so billing can continue correctly.\", \"where\": \"Block A, Floor 7, Unit A-702, Meter MTR-A0702 (Gateway GW-A7)\", \"why_it_matters\": \"Hold this bill: billed as-is, the resident gets a credit of AED 10,063.70. A negative reading would credit the resident if billed; hold the bill before the billing run.\", \"urgency\": \"high\"}}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a1+ndUnKFP2HkwzLzRXp8b0BEa0pfbtrw9fEY+H8k7ho3Rfce/gl3gbm70aypE7M2DxY2huImUnx2csFs87X91+r7rRLzbqqw/nXzzao/Nhx6/R1+hDYlfTcAUuT1Hw09SFJAY8Avuxwp72bE6PmhLBUsFM7Lx8Z+JBU03k2qpS6ab98LA==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1804,
+   "completion_tokens": 219,
+   "total_tokens": 2023,
+   "cost": 0.00217425,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00217425,
+    "upstream_inference_prompt_cost": 0.001353,
+    "upstream_inference_completions_cost": 0.00082125
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

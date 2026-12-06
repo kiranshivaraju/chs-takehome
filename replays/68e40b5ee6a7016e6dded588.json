@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "translate",
+ "response": {
+  "id": "gen-1796460539-17yVf76CNvzc7v3Tbggu",
+  "object": "chat.completion",
+  "created": 1796460539,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "provisioned",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\"text\": \"مرحباً Mohammed Al Demo، شكراً لتواصلك معنا. أي وحدة تقصد: مكيف سبليت (أرضية المحل) أم مكيف سبليت (منطقة المطبخ / الفرن)؟ إذا كانت شاشة الوحدة تعرض رمز خطأ، يرجى إرساله أيضاً.\"}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a1+fZeHu4RcLxFnBb4tC5ElTxKJ0ioVmv85r9/b/KgcCO658QMs8aZYibcslLmY87+Th3QxRo1UONZd0odbnGpkxZYDLZVOvWtSupfymDcwHjdLnqreeh0dS97WFQ84DHNFRQZ9QWUl7KumJm1ueoQJJa3A2QxmFo1FK/odIYdMDj4CL9Q==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 174,
+   "completion_tokens": 72,
+   "total_tokens": 246,
+   "cost": 0.0004005,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0004005,
+    "upstream_inference_prompt_cost": 0.0001305,
+    "upstream_inference_completions_cost": 0.00027
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

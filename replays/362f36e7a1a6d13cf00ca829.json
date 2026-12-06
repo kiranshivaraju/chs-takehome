@@ -1,0 +1,28 @@
+{
+ "provider": "jev",
+ "purpose": "urgency",
+ "response": {
+  "model": "jev-1.14.0",
+  "answers": {
+   "urgency": {
+    "type": "choice",
+    "choice": "P3",
+    "confidence": 0.88,
+    "probabilities": {
+     "P1": 0.01,
+     "P2": 0.08,
+     "P3": 0.91,
+     "P4": 0.0
+    }
+   },
+   "safety": {
+    "type": "noul",
+    "noul": 0.05
+   }
+  },
+  "usage": {
+   "input_tokens": 621,
+   "output_tokens": 70
+  }
+ }
+}

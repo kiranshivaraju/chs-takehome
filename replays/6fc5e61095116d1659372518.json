@@ -1,0 +1,50 @@
+{
+ "provider": "openrouter",
+ "purpose": "transcribe",
+ "response": {
+  "id": "gen-1796460555-gM5oaORVZE7HQ1Qgm9Rn",
+  "object": "chat.completion",
+  "created": 1796460555,
+  "model": "openai/gpt-audio-mini",
+  "provider": "OpenAI",
+  "system_fingerprint": "fp_ca4708793e",
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"language\": \"hi\",\n  \"transcript_original\": \"नमस्ते, मैं रवि बोल रहा हूँ। मेरिडियन लॉजिस्टिक्स से। हमारे जेबेल अली वेयरहाउस में कोल रूम का कंप्रेसर कल रात से बार-बार बंद हो रहा है और अंदर का तापमान बढ़ता जा रहा है। सामान खराब हो सकता है। कृपया जल्दी किसी को भेजिए।\",\n  \"transcript_en\": \"Hello, this is Ravi speaking. From Meridian Logistics. The cold room compressor in our Jebel Ali warehouse has been shutting down repeatedly since last night, and the temperature inside is rising. The goods could get spoiled. Please send someone quickly.\",\n  \"intelligible\": true\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 288,
+   "completion_tokens": 158,
+   "total_tokens": 446,
+   "cost": 0.000552,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 202,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000552,
+    "upstream_inference_prompt_cost": 0.0001728,
+    "upstream_inference_completions_cost": 0.0003792
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

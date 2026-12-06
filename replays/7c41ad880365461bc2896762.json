@@ -1,0 +1,50 @@
+{
+ "provider": "openrouter",
+ "purpose": "transcribe",
+ "response": {
+  "id": "gen-1796460605-BqI0fW4n626r6kVnk8cg",
+  "object": "chat.completion",
+  "created": 1796460605,
+  "model": "openai/gpt-audio-mini",
+  "provider": "OpenAI",
+  "system_fingerprint": "fp_ca4708793e",
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"language\": \"ar\",\n  \"transcript_original\": \"السلام عليكم، أنا من نادي سكاي لاين الرياضي. وحدة التكييف في صالة التمارين تصدر صوتاً عالياً وتتوقف عن التبريد كل بضع دقائق. أرجو المساعدة.\",\n  \"transcript_en\": \"Peace be upon you, I am from the Skyline Sports Club. The air conditioning unit in the gym is making a loud noise and stops cooling every few minutes. I request assistance.\",\n  \"intelligible\": true\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 254,
+   "completion_tokens": 112,
+   "total_tokens": 366,
+   "cost": 0.0004212,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 168,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0004212,
+    "upstream_inference_prompt_cost": 0.0001524,
+    "upstream_inference_completions_cost": 0.0002688
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

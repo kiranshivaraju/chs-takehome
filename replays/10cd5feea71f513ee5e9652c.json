@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "partb_item",
+ "response": {
+  "id": "gen-1796556168-WxeziU1dtozW6wGOGu43",
+  "object": "chat.completion",
+  "created": 1796556168,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"cause_judgement\": {\n    \"cause\": \"software or decoding error\",\n    \"why\": \"Two meters across different floors and gateways experienced an identical drop of exactly 450.0 kWh on 26 Nov 2026.\"\n  },\n  \"shared\": true,\n  \"possible_link\": {\n    \"item_id\": null,\n    \"why\": null\n  },\n  \"work_order\": {\n    \"to\": \"developer\",\n    \"title\": \"Investigate identical 450.0 kWh drop on two meters\",\n    \"what_to_check\": \"Find what changed on 26 Nov (corrections, decoding, unit handling); check other meters for the same shift; hold these bills.\",\n    \"where\": \"Block A, floor 12 (meter MTR-A1209, unit A-1209, gateway GW-A13) and floor 4 (meter MTR-A0404, unit A-404, gateway GW-A4)\",\n    \"why_it_matters\": \"Hold this bill: billed as-is, the resident gets a credit of AED 450.00. Revenue impact is AED 22.93 per night, totaling AED 22.93 so far.\",\n    \"urgency\": \"high\"\n  }\n}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a19/SOla5+4o7cSPg6AdEDIPEuHOUVnHV7qVwQNpCbhVdePBQr5smgUuDDMgymyDl0tP5ETEljCjDJyJBUpYdKX3CMKMzqwJBR8qBblkHkaDK6WgYQiPgA8s4wXFdwog49nmX7O2qo5xIihtjRrUTv+5MiyRtpbP/kcSq7J6uWImAqFmIg==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2027,
+   "completion_tokens": 309,
+   "total_tokens": 2336,
+   "cost": 0.002679,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002679,
+    "upstream_inference_prompt_cost": 0.00152025,
+    "upstream_inference_completions_cost": 0.00115875
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

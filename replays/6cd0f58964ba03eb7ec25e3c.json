@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "extract",
+ "response": {
+  "id": "gen-1796460571-W3uhv3QWz8rQ139pErqz",
+  "object": "chat.completion",
+  "created": 1796460571,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "provisioned",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\"language\":\"ur\",\"usable\":true,\"contact_name\":null,\"company\":null,\"site_or_location\":null,\"serials_mentioned\":[],\"machine_description\":\"air compressor\",\"machine_candidates\":[\"SC-LT-51231\"],\"machine_confirmed\":null,\"symptoms\":[\"shut down / stopped working\",\"alarm on screen\",\"tripped due to high discharge temperature (118 C)\"],\"error_codes\":[\"A12\"],\"since_when\":null,\"business_impact\":\"Production is halted\",\"requested_time\":\"آج دوپہر تین بجے تک\",\"summary_en\":\"The customer reported that their air compressor has stopped working with an alarm on screen, halting production, and requested an engineer by 3 PM today. A photo shows model SC55 (serial SC-LT-51231) tripped with alarm A12 for high discharge temperature.\"}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a18P6E6z+htCmfWOD9BPoDcavSklVPVKjL+U1c2rleCcbw2zj3lMJHuPmJ8Zyb+nktrQ9nebeRy7CHdK6P9wLhrL26EQmWCsHApaBO4oWjA9oag/bgE47yhMW/URK+FpoP9XoaTch7YFDQTfTAP/OQwXRRVqE+zH1//+DCTfJENYTTW8RA==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1234,
+   "completion_tokens": 187,
+   "total_tokens": 1421,
+   "cost": 0.00162675,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00162675,
+    "upstream_inference_prompt_cost": 0.0009255,
+    "upstream_inference_completions_cost": 0.00070125
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

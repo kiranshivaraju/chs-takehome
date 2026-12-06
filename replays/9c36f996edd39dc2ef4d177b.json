@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "extract",
+ "response": {
+  "id": "gen-1796460560-F7IbkG7IxJBTsTEjs1SV",
+  "object": "chat.completion",
+  "created": 1796460560,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "provisioned",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"language\": \"hi\",\n  \"usable\": true,\n  \"contact_name\": \"Ravi\",\n  \"company\": \"Meridian Logistics\",\n  \"site_or_location\": \"Jebel Ali warehouse\",\n  \"serials_mentioned\": [],\n  \"machine_description\": \"cold room compressor\",\n  \"machine_candidates\": [\"CR-MD-6603\"],\n  \"machine_confirmed\": null,\n  \"symptoms\": [\"compressor shutting down repeatedly\", \"temperature rising\"],\n  \"error_codes\": [],\n  \"since_when\": \"last night\",\n  \"business_impact\": \"goods could get spoiled\",\n  \"requested_time\": null,\n  \"summary_en\": \"Ravi from Meridian Logistics reported that the cold room compressor at their Jebel Ali warehouse has been repeatedly shutting down since last night and temperature is rising, risking goods spoiling. A photo of the equipment nameplate confirms serial number CR-MD-6603.\"\n}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a1+Z8S+sEJ0pEK3eDSPOVlHtCp6fVt71K+mpc7kSOP96objFM5L+TXuZOBLKM6CxenlAWwyFnexr0XgWVwGQjy/CXyzxBV+PYpOFT1VQrdtVi+n3qozNAHXHG8Etu2TH3Hzakd8oNbk7+Gu5CDYwZkf6gMdvLMfns3vsn5SgTpKpxJjK.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1255,
+   "completion_tokens": 220,
+   "total_tokens": 1475,
+   "cost": 0.00176625,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00176625,
+    "upstream_inference_prompt_cost": 0.00094125,
+    "upstream_inference_completions_cost": 0.000825
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

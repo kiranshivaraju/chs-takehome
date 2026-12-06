@@ -1,0 +1,17 @@
+{
+  "_note": "How the customer in each visible scenario answers the assistant's follow-up questions (the brief asks us to play the customer). Each entry is one customer turn, sent only if the assistant asked something. Unseen scenarios run without follow-ups.",
+  "S2": [
+    [{"type": "text", "content": "المكيف اللي في المطبخ عند الأفران"}],
+    [{"type": "text", "content": "ما في أي كود على الشاشة"}]
+  ],
+  "S5": [
+    [{"type": "text", "content": "I'm Rahul from Palm Grove Cafe in Al Barsha. It's the split AC in the main seating area, blowing warm air since this morning and customers are complaining."}],
+    [{"type": "text", "content": "No error code, and I can't find a serial number on it, sorry."}]
+  ],
+  "S6": [
+    [{"type": "text", "content": "चैम्बर 1 का कोल्ड रूम ठंडा नहीं हो रहा, तापमान 2 डिग्री से बढ़कर 9 डिग्री हो गया है, अंदर दूध का स्टॉक है"}]
+  ],
+  "S7": [
+    [{"type": "text", "content": "نعم، هي الوحدة اللي في صالة الجيم. ما في كود خطأ"}]
+  ]
+}

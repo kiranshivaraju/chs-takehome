@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "partb_item",
+ "response": {
+  "id": "gen-1796556982-BvV9bOXILZrostgl4Zpq",
+  "object": "chat.completion",
+  "created": 1796556982,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"cause_judgement\": {\n    \"cause\": \"valve stuck open\",\n    \"why\": \"Water is flowing with no temperature difference on meter MTR-D0204, which typically indicates a stuck open valve.\"\n  },\n  \"shared\": null,\n  \"possible_link\": {\n    \"item_id\": null,\n    \"why\": null\n  },\n  \"work_order\": {\n    \"to\": \"site team\",\n    \"title\": \"Check valve and actuator for unit D-204\",\n    \"what_to_check\": \"Check the valve and actuator; note whether the flat is occupied and being cooled.\",\n    \"where\": \"Block D, floor 2, unit D-204, meter MTR-D0204 (gateway GW-D2)\",\n    \"why_it_matters\": \"The bill is not affected, but water is flowing without picking up heat, indicating potential mechanical bypass or unoccupied cooling flow that needs checking.\",\n    \"urgency\": \"low\"\n  }\n}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a1/ZW0VgNoCHTQbWsx4PbnIqYY/RIkI9NS8yoqy9bOWDOjZWX5CCOQBde6OxIXUoekiNd62H3wLiAxPsMdtvViZVi/0+ZRsO/tZB2udlRSBZ6oVedxxsWDEbnGJWO8QwGrinZNx793XwSbxUQCE0jyCpt1qcPR8stgxvVDDtKDnVai9E9g==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1703,
+   "completion_tokens": 237,
+   "total_tokens": 1940,
+   "cost": 0.002166,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002166,
+    "upstream_inference_prompt_cost": 0.00127725,
+    "upstream_inference_completions_cost": 0.00088875
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

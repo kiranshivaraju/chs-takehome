@@ -1,0 +1,298 @@
+{
+  "audio": [
+    {
+      "model": "google/gemini-3.8-flash",
+      "error": "HTTP 403: {\"error\":{\"message\":\"Gemini blocked the request: SAFETY. The prompt is blocked due to safety\",\"code\":403,\"metadata\":{\"provider_name\":\"Google\",\"provider_error_code\":\"SAFETY\"}}}",
+      "seconds": 2.9,
+      "file": "S3_hindi_voice_note.ogg"
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "seconds": 2.0,
+      "text": "```json\n{\n  \"language\": \"hi\",\n  \"transcript_original\": \"Namaste, main Ravi bol raha hoon. Meridian Logistics se. Hamare Jabel Ali warehouse mein cold room ka compressor kal raat se baar-baar band ho raha hai aur andar ka taapman badhta ja raha hai. Saamaan kharab ho sakta hai. Kripya jaldi kisi ko bhejiye.\",\n  \"transcript_en\": \"Hello, I am Ravi speaking, from Meridian Logistics. The compressor of the cold room in our Jabel Ali warehouse has been shutting down repeatedly since last night and the internal temperature is rising. The goods might get spoiled. Please send someone quickly.\",\n  \"intelligible\": true\n}\n```",
+      "usage": {
+        "prompt_tokens": 585,
+        "completion_tokens": 154,
+        "total_tokens": 739,
+        "cost": 0.0005605,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 506,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0005605,
+          "upstream_inference_prompt_cost": 0.0001755,
+          "upstream_inference_completions_cost": 0.000385
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "file": "S3_hindi_voice_note.ogg"
+    },
+    {
+      "model": "openai/gpt-audio-mini",
+      "seconds": 1.9,
+      "text": "{\n  \"language\": \"hi\",\n  \"transcript_original\": \"नमस्ते, मैं रवि बोल रहा हूँ। मेरिडियन लॉजिस्टिक्स से। हमारे जेबेलाली वेयरहाउस में कोल रूम का कंप्रेसर कल रात से बार-बार बंद हो रहा है और अंदर का तापमान बढ़ता जा रहा है। सामान खराब हो सकता है। कृपया जल्दी किसी को भेजिए।\",\n  \"transcript_en\": \"Hello, this is Ravi speaking. From Meridian Logistics. In our Jebel Ali warehouse, the cold room compressor has been shutting down repeatedly since last night, and the temperature inside is rising. The goods could get spoiled. Please send someone quickly.\",\n  \"intelligible\": true\n}",
+      "usage": {
+        "prompt_tokens": 290,
+        "completion_tokens": 158,
+        "total_tokens": 448,
+        "cost": 0.0005532,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 202,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0005532,
+          "upstream_inference_prompt_cost": 0.000174,
+          "upstream_inference_completions_cost": 0.0003792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "file": "S3_hindi_voice_note.ogg"
+    },
+    {
+      "model": "google/gemini-3.8-flash",
+      "seconds": 3.9,
+      "text": "```json\n{\n  \"language\": null,\n  \"transcript_original\": null,\n  \"transcript_en\": null,\n  \"intelligible\": false\n}\n```",
+      "usage": {
+        "prompt_tokens": 179,
+        "completion_tokens": 212,
+        "total_tokens": 391,
+        "cost": 0.00092925,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 100,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00092925,
+          "upstream_inference_prompt_cost": 0.00013425,
+          "upstream_inference_completions_cost": 0.000795
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 171,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "file": "S6_unclear_noise.ogg"
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "seconds": 1.5,
+      "text": "```json\n{\n  \"language\": null,\n  \"transcript_original\": \"\",\n  \"transcript_en\": \"\",\n  \"intelligible\": false\n}\n```",
+      "usage": {
+        "prompt_tokens": 179,
+        "completion_tokens": 39,
+        "total_tokens": 218,
+        "cost": 0.0001512,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 100,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001512,
+          "upstream_inference_prompt_cost": 5.37e-05,
+          "upstream_inference_completions_cost": 9.75e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "file": "S6_unclear_noise.ogg"
+    },
+    {
+      "model": "openai/gpt-audio-mini",
+      "seconds": 1.1,
+      "text": "{\n  \"language\": null,\n  \"transcript_original\": null,\n  \"transcript_en\": null,\n  \"intelligible\": false\n}",
+      "usage": {
+        "prompt_tokens": 128,
+        "completion_tokens": 32,
+        "total_tokens": 160,
+        "cost": 0.0001536,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 40,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0001536,
+          "upstream_inference_prompt_cost": 7.68e-05,
+          "upstream_inference_completions_cost": 7.68e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "file": "S6_unclear_noise.ogg"
+    },
+    {
+      "model": "google/gemini-3.8-flash",
+      "seconds": 4.6,
+      "text": "```json\n{\n  \"language\": \"ar\",\n  \"transcript_original\": \"السلام عليكم. أنا من نادي سكاي لاين الرياضي. وحدة التكييف في صالة التمارين تصدر صوتاً عالياً وتتوقف عن التبريد كل بضع دقائق. أرجو المساعدة.\",\n  \"transcript_en\": \"Peace be upon you. I am from Skyline Sports Club. The air conditioning unit in the workout room is making a loud noise and stops cooling every few minutes. Please help.\",\n  \"intelligible\": true\n}\n```",
+      "usage": {
+        "prompt_tokens": 502,
+        "completion_tokens": 346,
+        "total_tokens": 848,
+        "cost": 0.001674,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 423,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001674,
+          "upstream_inference_prompt_cost": 0.0003765,
+          "upstream_inference_completions_cost": 0.0012975
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 223,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "file": "S7_arabic_voice_note.ogg"
+    },
+    {
+      "model": "google/gemini-3.5-flash-lite",
+      "seconds": 2.9,
+      "text": "{\"language\": \"ar\", \"transcript_original\": \"\\u0627\\u0644\\u0633\\u0644\\u0627\\u0645 \\u0639\\u0644\\u064a\\u0643\\u0645. \\u0623\\u0646\\u0627 \\u0645\\u0646 \\u0646\\u0627\\u062f\\u064a \\u0633\\u0643\\u0627\\u064a \\u0644\\u0627\\u064a\\u0646 \\u0627\\u0644\\u0631\\u064a\\u0627\\u0636\\u064a. \\u0648\\u062d\\u062f\\u0629 \\u0627\\u0644\\u062a\\u0643\\u064a\\u064a\\u0641 \\u0641\\u064a \\u0635\\u0627\\u0644\\u0629 \\u0627\\u0644\\u062a\\u0645\\u0627\\u0631\\u064a\\u0646 \\u062a\\u0635\\u062f\\u0631 \\u0635\\u0648\\u062a\\u0627\\u064b \\u0639\\u0627\\u0644\\u064a\\u0627\\u064b \\u0648\\u062a\\u062a\\u0648\\u0642\\u0641 \\u0639\\u0646 \\u0627\\u0644\\u062a\\u0628\\u0631\\u064a\\u062f \\u0643\\u0644 \\u0628\\u0636\\u0639 \\u062f\\u0642\\u0627\\u0626\\u0642. \\u0623\\u0631\\u06ﺔ \\u0627\\u0644\\u0645\\u0633\\u0627\\u0639\\u062f\\u0629.\", \"transcript_en\": \"Peace be upon you. I am from the Riyadh Skyline Club. The AC unit in the gym is making a loud noise and stopping cooling every few minutes. I request assistance.\", \"intelligible\": true}",
+      "usage": {
+        "prompt_tokens": 502,
+        "completion_tokens": 728,
+        "total_tokens": 1230,
+        "cost": 0.0019706,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 423,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0019706,
+          "upstream_inference_prompt_cost": 0.0001506,
+          "upstream_inference_completions_cost": 0.00182
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "file": "S7_arabic_voice_note.ogg"
+    },
+    {
+      "model": "openai/gpt-audio-mini",
+      "seconds": 2.6,
+      "text": "{\n  \"language\": \"ar\",\n  \"transcript_original\": \"السلام عليكم، أنا من نادي سكاي لاين الرياضي. وحدة التكييف في صالة التمارين تصدر صوتاً عالياً وتتوقف عن التبريد كل بضع دقائق. أرجو المساعدة.\",\n  \"transcript_en\": \"Peace be upon you, I am from the Skyline Sports Club. The air conditioning unit in the gym is making a loud noise and stops cooling every few minutes. I request assistance.\",\n  \"intelligible\": true\n}",
+      "usage": {
+        "prompt_tokens": 256,
+        "completion_tokens": 112,
+        "total_tokens": 368,
+        "cost": 0.0004224,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 168,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0004224,
+          "upstream_inference_prompt_cost": 0.0001536,
+          "upstream_inference_completions_cost": 0.0002688
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "file": "S7_arabic_voice_note.ogg"
+    }
+  ],
+  "vision": {
+    "model": "google/gemini-3.8-flash",
+    "seconds": 8.6,
+    "text": "```json\n{\n  \"serial\": \"SC-LT-51231\",\n  \"model\": \"AIRFORGE SC",
+    "usage": {
+      "prompt_tokens": 1117,
+      "completion_tokens": 796,
+      "total_tokens": 1913,
+      "cost": 0.00382275,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00382275,
+        "upstream_inference_prompt_cost": 0.00083775,
+        "upstream_inference_completions_cost": 0.002985
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 766,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "text": {
+    "model": "google/gemini-3.8-flash",
+    "seconds": 5.1,
+    "text": "ہم نے دوپہر 3 بجے کی آپ کی درخواست ڈسپیچر کو بھیج دی ہے، وہ جلد وقت کی تصدیق کے لیے آپ سے رابطہ کریں گے۔",
+    "usage": {
+      "prompt_tokens": 73,
+      "completion_tokens": 598,
+      "total_tokens": 671,
+      "cost": 0.00229725,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00229725,
+        "upstream_inference_prompt_cost": 5.475e-05,
+        "upstream_inference_completions_cost": 0.0022425
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 561,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatcher board</title>
+<style>
+  :root { --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea; --bg:#f4f6f9; --card:#fff;
+          --p1:#c62828; --p2:#ef6c00; --p3:#b28900; --p4:#78909c; --blue:#1f6feb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.4 -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; align-items:center; gap:12px; padding:12px 16px; background:#fff; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; }
+  header .sub { color:var(--muted); font-size:12px; }
+  header .spacer { flex:1; }
+  header input { padding:6px 8px; border:1px solid var(--line); border-radius:6px; width:140px; }
+  .wrap { overflow-x:auto; padding:12px 16px; }
+  table.board { border-collapse:separate; border-spacing:8px; min-width:1100px; width:100%; table-layout:fixed; }
+  th.col { text-align:left; font-size:13px; padding:4px 8px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  th.col small { text-transform:none; letter-spacing:0; font-weight:400; display:block; }
+  th.row { width:62px; vertical-align:top; padding-top:10px; }
+  .lane { font-weight:700; border-radius:6px; padding:4px 0; text-align:center; color:#fff; font-size:13px; }
+  .lane.P1 { background:var(--p1); } .lane.P2 { background:var(--p2); } .lane.P3 { background:var(--p3); } .lane.P4 { background:var(--p4); }
+  td.cell { vertical-align:top; background:#eaeef3; border-radius:8px; padding:6px; min-height:60px; height:60px; }
+  tr.P1 td.cell { background:#fbe9e9; }
+  .card { background:var(--card); border-radius:7px; padding:8px 9px; margin-bottom:6px; box-shadow:0 1px 2px rgba(0,0,0,.08); cursor:pointer; border-left:4px solid var(--p4); }
+  .card.P1 { border-left-color:var(--p1); } .card.P2 { border-left-color:var(--p2); } .card.P3 { border-left-color:var(--p3); }
+  .card:hover { outline:2px solid var(--blue); }
+  .card.existing { background:#f3f4f6; border-left-color:#9aa4b2; border-left-style:dashed; }
+  .b.grey { background:#e4e7eb; color:#4a5563; }
+  a.tid { color:var(--blue); cursor:pointer; text-decoration:underline; }
+  .card .top { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
+  .card .title { font-weight:600; margin:2px 0; }
+  .card .sum { font-size:12px; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .badges { margin-top:4px; display:flex; flex-wrap:wrap; gap:4px; }
+  .b { font-size:11px; border-radius:10px; padding:1px 7px; background:#eef1f5; color:var(--ink); }
+  .b.red { background:#fde0e0; color:#a01818; } .b.amber { background:#fff1d6; color:#8a5a00; } .b.blue { background:#e1ecff; color:#1747a6; }
+  #drawer { position:fixed; top:0; right:0; width:min(560px, 100%); height:100vh; background:#fff; box-shadow:-4px 0 18px rgba(0,0,0,.15); overflow-y:auto; display:none; padding:16px 18px 40px; }
+  #drawer h2 { margin:0 0 4px; font-size:18px; }
+  #drawer h3 { font-size:13px; text-transform:uppercase; color:var(--muted); letter-spacing:.04em; margin:18px 0 6px; }
+  .kv { display:grid; grid-template-columns:150px 1fr; gap:4px 10px; font-size:13px; }
+  .kv div:nth-child(odd) { color:var(--muted); }
+  .msg { font-size:13px; padding:6px 8px; border-radius:6px; margin:4px 0; background:#f4f6f9; white-space:pre-wrap; }
+  .msg.out { background:#eef7ee; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button { background:var(--blue); color:#fff; border:0; border-radius:6px; padding:7px 11px; cursor:pointer; font-size:13px; }
+  button.ghost { background:#fff; color:var(--blue); border:1px solid var(--blue); }
+  button.danger { background:#fff; color:var(--p1); border:1px solid var(--p1); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .form { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+  .form input, .form textarea { padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; width:100%; }
+  .actions label { display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); }
+  .actions select { width:auto; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; font-size:13px; background:#fff; }
+  .form textarea { grid-column:1/-1; }
+  .preview { border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:8px; font-size:13px; }
+  .preview .txt { white-space:pre-wrap; }
+  .preview .lbl { color:var(--muted); font-size:11px; text-transform:uppercase; margin-top:6px; }
+  .warn { color:#a01818; font-size:13px; }
+  .close { float:right; background:none; color:var(--muted); font-size:20px; padding:0 4px; }
+  details summary { cursor:pointer; color:var(--muted); font-size:12px; }
+  pre { font-size:11px; background:#f4f6f9; padding:8px; border-radius:6px; overflow-x:auto; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Dispatcher board</h1><div class="sub">Rows are priority (P1 always on top); columns are where the job is. Only "Approve" sends the customer a visit time.</div></div>
+  <div class="spacer"></div>
+  <label class="sub">You are <input id="me" onchange="save('me', this.value)"></label>
+  <label class="sub">Dispatcher key <input id="key" type="password" onchange="save('key', this.value); loadBoard()"></label>
+  <a href="/" target="_blank" class="sub">Customer chat &rarr;</a>
+</header>
+<div class="wrap"><table class="board" id="board"></table></div>
+<div id="drawer"></div>
+<script>
+const COLS = [["waiting","Waiting on customer","bot still asking"],["to_check","To check","complete, or P1"],["in_review","In review","claimed by a dispatcher"],["approved","Approved","visit confirmed"],["closed","Closed","duplicate / resolved"]];
+const ROWS = ["P1","P2","P3","P4"];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const me = () => document.getElementById('me').value || 'dispatcher';
+const load = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+document.getElementById('me').value = load('me', 'dispatcher');
+document.getElementById('key').value = load('key', 'demo-dispatcher');
+const hdr = () => ({'X-Dispatcher-Key': document.getElementById('key').value});
+const get = async url => { const r = await fetch(url, {headers: hdr()}); if (r.status === 401) throw new Error('key'); return r.json(); };
+let openId = null, preview = null;
+
+// ticket numbers in text become links that open that ticket
+const linkIds = s => esc(s).replace(/TCK-\d+/g, id => `<a class="tid" onclick="openTicket('${id}')">${id}</a>`);
+function badges(x) {
+  const t = x.ticket, b = [];
+  if (x.existing) {
+    b.push('<span class="b grey">existing system</span>', '<span class="b grey">priority not recorded</span>');
+    for (const l of x.linked) b.push(`<span class="b amber">${l.merged ? 'merged' : 'possible duplicate'}: ${esc(l.ticket_id)}</span>`);
+    return b.join('');
+  }
+  if (t.safety_concern) b.push('<span class="b red">⚠ safety</span>');
+  if (!t.customer_verified) b.push(`<span class="b amber">❓ unverified${x.callback_done ? ' · called back' : ''}</span>`);
+  if (t.duplicate_of) b.push(`<span class="b amber">duplicate? ${esc(t.duplicate_of)}</span>`);
+  if (t.missing_info.length && x.board !== 'waiting') b.push('<span class="b amber">needs more info</span>');
+  if (x.customer_replied) b.push('<span class="b blue">💬 customer replied</span>');
+  if (t.customer_requested_time) b.push('<span class="b">asked for a time</span>');
+  b.push(`<span class="b">${esc(t.customer_language).toUpperCase()}</span>`);
+  if (x.priority !== t.urgency_suggested) b.push(`<span class="b">bot said ${esc(t.urgency_suggested)}</span>`);
+  return b.join('');
+}
+function card(x) {
+  const t = x.ticket;
+  const who = t.customer_verified ? (t.contact_name || '') : 'Unknown ' + t.contact_phone;
+  const visit = x.visit ? `<div class="sum">Visit ${esc(x.visit.date)} ${esc(x.visit.start)}${x.visit.end ? '-' + esc(x.visit.end) : ''}</div>` : '';
+  return `<div class="card ${x.priority} ${x.existing ? 'existing' : ''}" onclick="openTicket('${x.ticket_id}')">
+    <div class="top"><span>${x.ticket_id}</span><span>${x.claimed_by ? '👤 ' + esc(x.claimed_by) : ''}</span></div>
+    <div class="title">${esc(who)}${t.machine_type ? ' · ' + esc(t.machine_type) : ''}</div>
+    <div class="sum">${esc(t.issue_summary_en)}</div>${visit}
+    <div class="badges">${badges(x)}</div></div>`;
+}
+async function loadBoard() {
+  let g;
+  try { g = await get('/api/board'); } catch { document.getElementById('board').innerHTML = '<tr><td>Enter the dispatcher key (default for this demo: demo-dispatcher).</td></tr>'; return; }
+  const counts = c => ROWS.reduce((n, r) => n + g[c][r].length, 0);
+  let h = '<tr><th></th>' + COLS.map(([k, l, s]) => `<th class="col">${l} (${counts(k)})<small>${s}</small></th>`).join('') + '</tr>';
+  for (const r of ROWS) h += `<tr class="${r}"><th class="row"><div class="lane ${r}">${r}</div></th>` +
+      COLS.map(([k]) => `<td class="cell">${g[k][r].map(card).join('')}</td>`).join('') + '</tr>';
+  document.getElementById('board').innerHTML = h;
+}
+async function api(path, body, onError = msg => alert(msg)) {
+  let r, j;
+  try {
+    r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json', ...hdr()}, body: JSON.stringify({who: me(), ...body})});
+    j = await r.json().catch(() => ({detail: `Server error (${r.status}). See the server log.`}));
+  } catch (e) { onError('Could not reach the server: ' + e.message); return null; }
+  if (!r.ok) { onError(j.detail); return null; }
+  return j;
+}
+async function openTicket(id) {
+  openId = id; preview = null;
+  const x = await get('/api/tickets/' + id), t = x.ticket;
+  const d = document.getElementById('drawer'); d.style.display = 'block';
+  if (x.existing) {  // a job from CHS's existing ticketing system: shown for context, managed there
+    d.innerHTML = `<button class="close" onclick="closeDrawer()">×</button>
+      <h2>${x.ticket_id} · existing system</h2><div class="badges">${badges(x)}</div>
+      <p class="sub">This job is managed in CHS's existing ticketing system (open_tickets.json here). Read-only on this board.</p>
+      <div class="kv">
+        <div>Summary</div><div>${esc(t.issue_summary_en)}</div>
+        <div>Customer</div><div>${esc(t.customer_id)} · ${esc(t.contact_name)}</div>
+        <div>Site</div><div>${esc(t.site_id)}</div>
+        <div>Machine</div><div>${esc(t.machine_serial)} · ${esc(t.machine_type || '')}</div>
+        <div>Status</div><div>${esc(x.status_text)}</div>
+        <div>Visit</div><div>${x.visit ? esc(x.visit.date) : 'not booked'}</div>
+        <div>New reports linked</div><div>${x.linked.map(l => `<a class="tid" onclick="openTicket('${l.ticket_id}')">${l.ticket_id}</a> (${l.merged ? 'merged' : 'possible duplicate'})`).join(', ') || 'none'}</div>
+      </div>`;
+    return;
+  }
+  const locked = !t.customer_verified && !x.callback_done;
+  const today = new Date().toISOString().slice(0, 10);
+  d.innerHTML = `
+    <button class="close" onclick="closeDrawer()">×</button>
+    <h2>${x.ticket_id} · ${esc(t.urgency_suggested)} suggested · board: ${esc(x.board)}</h2>
+    <div class="badges">${badges(x)}</div>
+    <h3>Job</h3>
+    <div class="kv">
+      <div>Summary</div><div>${esc(t.issue_summary_en)}</div>
+      <div>Customer</div><div>${t.customer_verified ? esc(t.customer_id) + ' · ' + esc(t.contact_name) : '<b>Unverified</b> · ' + esc(t.contact_name || 'name not given')}</div>
+      <div>Phone</div><div>${esc(t.contact_phone)}</div>
+      <div>Site</div><div>${esc(t.site_id || '-')}</div>
+      <div>Machine</div><div>${esc(t.machine_serial || '-')} · ${esc(t.machine_type || '')} <i>(${esc(t.machine_match)})</i></div>
+      <div>Error codes</div><div>${esc(t.error_codes.join(', ') || '-')}</div>
+      <div>Urgency reason</div><div>${esc(t.urgency_reason)}</div>
+      <div>Requested time</div><div>${esc(t.customer_requested_time || '-')} <i>${t.customer_requested_time ? '(a request, not agreed)' : ''}</i></div>
+      <div>Contract on record</div><div>${esc(t.contract_level_on_record || '-')} <i>(dispatcher only)</i></div>
+      <div>Missing info</div><div>${esc(t.missing_info.join('; ') || 'none')}</div>
+      <div>Notes</div><div>${linkIds(t.notes_for_dispatcher)}</div>
+    </div>
+    <h3>Actions</h3>
+    <div class="actions">
+      <button onclick="act('claim')" ${['in_review','approved','closed'].includes(x.board) && x.claimed_by === me() ? 'disabled' : ''}>Review (claim)</button>
+      ${t.customer_verified ? '' : `<button class="ghost" onclick="act('callback')" ${x.callback_done ? 'disabled' : ''}>${x.callback_done ? 'Called back ✓' : 'I called them back and verified'}</button>`}
+      <label>Priority<select onchange="act('priority', {level: this.value})">${["P1","P2","P3","P4"].map(p => `<option ${p===x.priority?'selected':''}>${p}</option>`).join('')}</select></label>
+      ${t.duplicate_of && x.board !== 'closed' ? `<button class="ghost" onclick="if (confirmMerge('${t.duplicate_of}')) act('merge')">Merge into ${esc(t.duplicate_of)}</button>` : ''}
+      <button class="danger" onclick="closeTicket()">Close</button>
+    </div>
+    <h3>Approve visit ${locked ? '<span class="warn">(locked: unverified sender, record the call-back first)</span>' : ''}</h3>
+    <div class="form">
+      <input type="date" id="vdate" value="${x.visit ? x.visit.date : today}">
+      <input type="time" id="vstart" value="${x.visit ? x.visit.start : '14:00'}">
+      <input type="time" id="vend" value="${x.visit ? x.visit.end : '16:00'}">
+      <textarea id="vnote" rows="2" placeholder="Optional note to the customer (English; it will be translated)"></textarea>
+    </div>
+    <div id="why" class="sub" style="margin-top:6px"></div>
+    <div class="actions" style="margin-top:8px">
+      <button class="ghost" id="pvBtn" onclick="doPreview()" ${locked || x.board==='closed' ? 'disabled' : ''}>Preview message</button>
+      <button id="sendBtn" onclick="doApprove()" disabled>Approve and send to customer</button>
+    </div>
+    <div id="pv"></div>
+    <h3>Conversation</h3>
+    ${x.conversation.map(m => `<div class="msg ${m.dir}">${m.dir === 'in' ? '👤 ' : (m.source === 'dispatcher' ? '🧑‍💼 ' : '🤖 ')}${m.kind === 'text' || m.dir === 'out' ? esc(m.text) : `[${m.kind}] ${esc(m.file)}`}${m.text_en && m.text_en !== m.text ? `<br><small>EN: ${esc(m.text_en)}</small>` : ''}</div>`).join('')}
+    <h3>Attachments</h3>
+    ${t.attachments.map(a => `<div class="msg">${a.type === 'image' ? `<img src="/media/${esc(a.file)}" style="max-width:220px;display:block">` : `<audio controls src="/media/${esc(a.file)}"></audio>`}${esc(a.description_en)}${a.transcript_en ? `<br><small>Transcript: ${esc(a.transcript_original)}<br>EN: ${esc(a.transcript_en)}</small>` : ''}</div>`).join('') || '<div class="sub">none</div>'}
+    <h3>Audit trail</h3>
+    ${x.audit.map(a => `<div class="msg">${new Date(a.at*1000).toLocaleString()} · <b>${esc(a.actor)}</b> · ${esc(a.action)} <small>${esc(a.detail)}</small></div>`).join('') || '<div class="sub">no dispatcher actions yet</div>'}
+    <details><summary>Ticket JSON (ticket_schema.json)</summary><pre>${esc(JSON.stringify(t, null, 2))}</pre></details>`;
+  if (!x.visit && x.board !== 'closed') {  // pre-fill a suggested slot; the dispatcher can change it
+    try {
+      const s = await get(`/api/tickets/${id}/suggest`);
+      if (openId !== id || !s.date) return;
+      vdate.value = s.date; vstart.value = s.start; vend.value = s.end;
+      document.getElementById('why').innerHTML = '<b>Suggested slot:</b> ' + s.why.map(esc).join(' ');
+    } catch {}
+  }
+}
+function closeDrawer() { document.getElementById('drawer').style.display = 'none'; openId = null; }
+async function act(what, extra = {}) { if (await api(`/api/tickets/${openId}/${what}`, extra)) { loadBoard(); openTicket(openId); } }
+function visitBody() { return {date: vdate.value, start: vstart.value, end: vend.value, note: vnote.value}; }
+async function doPreview() {
+  const btn = document.getElementById('pvBtn'), pv = document.getElementById('pv'), id = openId;
+  document.getElementById('sendBtn').disabled = true;
+  btn.disabled = true; btn.textContent = 'Translating…';
+  pv.innerHTML = '<div class="preview sub">Preparing the message in the customer\'s language and checking it (translation and back-translation). This can take a few seconds…</div>';
+  preview = await api(`/api/tickets/${id}/preview`, visitBody(), msg => { pv.innerHTML = `<div class="preview warn">${esc(msg)}</div>`; });
+  btn.disabled = false; btn.textContent = 'Preview message';
+  if (!preview || openId !== id) return;
+  const lang = preview.language.toUpperCase();
+  document.getElementById('pv').innerHTML = `<div class="preview">
+    ${preview.translation_failed ? `<div class="warn">Translation to ${esc(lang)} failed (network or AI unavailable). The customer would receive this in English. Preview again to retry, or send in English.</div>` : ''}
+    <div class="lbl">Customer will receive (${preview.translated ? esc(lang) : 'EN'})</div><div class="txt" dir="auto">${esc(preview.text)}</div>
+    ${preview.translated ? `<div class="lbl">Back-translation, to check it says what you meant</div><div class="txt">${esc(preview.back_translation_en)}</div>` : ''}
+    ${preview.problems.length ? `<div class="warn">${esc(preview.problems.join('; '))}</div>` : ''}
+    ${(preview.warnings || []).map(w => `<div class="warn" style="color:#8a5a00">⚠ ${esc(w)}</div>`).join('')}</div>`;
+  document.getElementById('sendBtn').disabled = preview.problems.length > 0;
+}
+async function doApprove() {
+  if (!preview) return;
+  if (await api(`/api/tickets/${openId}/approve`, visitBody())) { loadBoard(); openTicket(openId); }
+}
+function confirmMerge(into) {
+  return confirm(`Close this ticket as a duplicate of ${into} and tell the customer it is being handled under ${into}?`);
+}
+async function closeTicket() {
+  const reason = prompt('Reason (e.g. "duplicate of TCK-24066", "resolved by phone")'); if (!reason) return;
+  const dup = (reason.match(/TCK-\d+/) || [null])[0];
+  act('close', {reason, duplicate_of: dup});
+}
+loadBoard(); setInterval(() => { loadBoard(); }, 3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "extract",
+ "response": {
+  "id": "gen-1796460542-LP7ecKmJKupjEn65O9DM",
+  "object": "chat.completion",
+  "created": 1796460542,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\"language\":\"ar\",\"usable\":true,\"contact_name\":null,\"company\":null,\"site_or_location\":\"Kitchen / oven area\",\"serials_mentioned\":[],\"machine_description\":\"kitchen AC near the ovens\",\"machine_candidates\":[\"SPL-SB-1289\"],\"machine_confirmed\":null,\"symptoms\":[],\"error_codes\":[],\"since_when\":null,\"business_impact\":null,\"requested_time\":null,\"summary_en\":\"The customer clarified that the issue is with the AC located in the kitchen near the ovens.\"}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a18bNLI8i+XrG443aNN0l1xe1ZlIHYp6dtFE6b5o2mCpjXFhKZbpkaEYt2yIoZNBhLphqfFswjGvH1wwQlnXysOD2cvtiOzItSPQDvVkjcnesBCmv9UGNQA80WwDrlZI0zlikMxE5Hcf2Ki44R4kg5tIrcUKBmZCl1cropN9kTEm3OGxsg==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1069,
+   "completion_tokens": 114,
+   "total_tokens": 1183,
+   "cost": 0.00122925,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00122925,
+    "upstream_inference_prompt_cost": 0.00080175,
+    "upstream_inference_completions_cost": 0.0004275
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "translate",
+ "response": {
+  "id": "gen-1796460594-iq3lVvPeYOyhqIrZuZm8",
+  "object": "chat.completion",
+  "created": 1796460594,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\"text\": \"माफ़ कीजिए, मैं आपका संदेश समझ नहीं पाया। क्या आप अपनी समस्या लिखकर बता सकते हैं, या फिर वॉयस नोट या फ़ोटो दोबारा भेज सकते हैं?\"}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a1+DiI2xLqHA94UQXY8s33SwOdw2UU28+JZ6h5ovFc46Ds4MYwpPAADQrxwG/BWB4VKm5fF9R3cmsz9UAsZL4FwW6XsuxzFo6KotEKCExQL2M8IDA/X0vX0ydTSiFJD7bjO6x5xiV0Vw29Wq+8Wsz/CVL/8K6J1JuSX59bzn108M2Q2kcw==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 149,
+   "completion_tokens": 39,
+   "total_tokens": 188,
+   "cost": 0.000258,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000258,
+    "upstream_inference_prompt_cost": 0.00011175,
+    "upstream_inference_completions_cost": 0.00014625
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "extract",
+ "response": {
+  "id": "gen-1796460535-xp75xnGVYEbfE1m439kZ",
+  "object": "chat.completion",
+  "created": 1796460535,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "provisioned",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"language\": \"ar\",\n  \"usable\": true,\n  \"contact_name\": null,\n  \"company\": null,\n  \"site_or_location\": null,\n  \"serials_mentioned\": [],\n  \"machine_description\": \"AC\",\n  \"machine_candidates\": [\"SPL-SB-1288\", \"SPL-SB-1289\"],\n  \"machine_confirmed\": null,\n  \"symptoms\": [\"not cooling\"],\n  \"error_codes\": [],\n  \"since_when\": \"this morning\",\n  \"business_impact\": \"the weather is very hot\",\n  \"requested_time\": null,\n  \"summary_en\": \"The customer reported that their AC has not been cooling since this morning and it is very hot.\"\n}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a1/iHkXvyfCHJbl+LsNgC27YBCWLy8PEg2HbtpIy0xcNgV2QUKl0EMn1+CEuNdCNm+Kdr6Btp8+qdEvfsSDc5giIQIN5F1M9I8Y6Pgx7BfxHEv9KNKzOwgTuQuCA/5lbKTVFS68LaW7cUPy8uI2wyn3pwDXveHWaSRSG1nh6WOeTL0eX/w==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1057,
+   "completion_tokens": 179,
+   "total_tokens": 1236,
+   "cost": 0.001464,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001464,
+    "upstream_inference_prompt_cost": 0.00079275,
+    "upstream_inference_completions_cost": 0.00067125
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

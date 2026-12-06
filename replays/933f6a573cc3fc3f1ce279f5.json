@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "partb_item",
+ "response": {
+  "id": "gen-1796556191-oWTx4XIt79n5UfmD6hPk",
+  "object": "chat.completion",
+  "created": 1796556191,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "provisioned",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"cause_judgement\": {\n    \"cause\": \"temperature sensor fault\",\n    \"why\": \"The meter is recording far too little cooling energy relative to water volume (3.6 kWh/night recorded vs 33.4 kWh/night estimated), pointing to temperature sensors placed incorrectly or failing.\"\n  },\n  \"shared\": null,\n  \"possible_link\": {\n    \"item_id\": null,\n    \"why\": null\n  },\n  \"work_order\": {\n    \"to\": \"site team\",\n    \"title\": \"Check temperature sensors and pipe bypass on meter MTR-B0102\",\n    \"what_to_check\": \"Check where the temperature sensors are fitted and whether water bypasses the meter.\",\n    \"where\": \"Block B, Floor 1, Unit B-102, Meter MTR-B0102 (Gateway GW-B1)\",\n    \"why_it_matters\": \"Under-recording cooling energy puts AED 14.90 per night at risk, totaling AED 178.80 so far across 12 nights since 2026-11-15.\",\n    \"urgency\": \"medium\"\n  }\n}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a1+k5AdoVvcsjKbxL/cm5Fp7V50PQsGwW4/Q3KDIYPjjgGNu+HCxVHpYJDKV8lSEuc72rMEaZCkZNHCf9YdLbb8DwV+2/YS1DLf1MX5ZSgKblP7pkcvvTnd8CrElIoSbHVIePAnOGFwVvBuJOsxjvrjFwsX5O+vcu6+MfpK/UuuAHXx4Sg==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1724,
+   "completion_tokens": 276,
+   "total_tokens": 2000,
+   "cost": 0.002328,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002328,
+    "upstream_inference_prompt_cost": 0.001293,
+    "upstream_inference_completions_cost": 0.001035
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

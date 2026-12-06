@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHS WhatsApp (simulated)</title>
+<style>
+  :root { --green:#075e54; --green2:#128c7e; --bg:#ece5dd; --out:#dcf8c6; --in:#fff; --muted:#667781; --line:#d1d7db; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.4 -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", sans-serif; background:#f0f2f5; height:100vh; display:flex; }
+  aside { width:300px; background:#fff; border-right:1px solid var(--line); display:flex; flex-direction:column; }
+  aside header { background:var(--green); color:#fff; padding:14px 16px; font-weight:600; display:flex; justify-content:space-between; align-items:center; }
+  aside header a { color:#d9fdd3; font-size:13px; font-weight:400; }
+  .contact { padding:12px 16px; border-bottom:1px solid #f0f2f5; cursor:pointer; }
+  .contact:hover, .contact.active { background:#f0f2f5; }
+  .contact b { display:block; font-size:14px; }
+  .contact span { color:var(--muted); font-size:12px; }
+  .newnum { display:flex; gap:6px; padding:10px 12px; border-top:1px solid var(--line); margin-top:auto; }
+  .newnum input { flex:1; padding:8px; border:1px solid var(--line); border-radius:6px; }
+  main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  main header { background:#f0f2f5; padding:10px 16px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  main header .who { font-weight:600; }
+  main header .sub { color:var(--muted); font-size:12px; }
+  main header .spacer { flex:1; }
+  button { background:var(--green2); color:#fff; border:0; border-radius:6px; padding:8px 12px; cursor:pointer; font-size:13px; }
+  button.ghost { background:#fff; color:var(--green); border:1px solid var(--green2); }
+  button:disabled { opacity:.5; cursor:default; }
+  #msgs { flex:1; overflow-y:auto; background:var(--bg); padding:16px 6%; }
+  .bubble { max-width:70%; padding:7px 10px 4px; border-radius:8px; margin:4px 0; box-shadow:0 1px .5px rgba(0,0,0,.13); white-space:pre-wrap; word-wrap:break-word; clear:both; }
+  .in  { float:right; background:var(--out); }
+  .out { float:left; background:var(--in); }
+  .out.dispatcher { border-left:4px solid #1f7aec; }
+  .meta { font-size:11px; color:var(--muted); text-align:right; margin-top:2px; }
+  .ticks { letter-spacing:-3px; margin-left:4px; }
+  .ticks.read { color:#34b7f1; }
+  .typingnow { color:var(--green2); font-weight:600; }
+  .en { font-size:12px; color:var(--muted); border-top:1px dashed var(--line); margin-top:5px; padding-top:4px; display:none; }
+  .showen .en { display:block; }
+  .bubble img { max-width:240px; border-radius:6px; display:block; }
+  .bubble audio { width:240px; }
+  .typing { clear:both; color:var(--muted); font-size:12px; padding:6px 0; }
+  footer { display:flex; gap:8px; padding:10px 12px; background:#f0f2f5; align-items:center; }
+  footer input[type=text] { flex:1; padding:10px 12px; border-radius:20px; border:1px solid var(--line); font-size:15px; }
+  label.attach { cursor:pointer; padding:8px 10px; border-radius:6px; background:#fff; border:1px solid var(--line); font-size:13px; }
+  label.attach input { display:none; }
+  .banner { background:#fff3cd; color:#664d03; font-size:12px; padding:6px 16px; display:none; }
+  @media (max-width: 760px) { aside { display:none; } .bubble { max-width:88%; } #msgs { padding:12px; } }
+</style>
+</head>
+<body>
+<aside>
+  <header>CHS service desk <a href="/dispatcher" target="_blank">Dispatcher board &rarr;</a></header>
+  <div id="contacts"></div>
+  <div class="newnum"><input id="newphone" placeholder="Any number, e.g. +971501234567"><button onclick="openPhone(newphone.value)">Chat</button></div>
+</aside>
+<main>
+  <header>
+    <div><div class="who" id="who">Pick a contact</div><div class="sub" id="whosub">You are the customer. Grey ticks: delivered and queued. Blue ticks and "typing…": the assistant is working.</div></div>
+    <div class="spacer"></div>
+    <button class="ghost" id="scenBtn" onclick="sendScenario()" disabled>Send scenario messages</button>
+    <label style="font-size:12px;color:#667781"><input type="checkbox" onchange="document.body.classList.toggle('showen', this.checked)"> show English</label>
+    <label style="font-size:12px;color:#667781"><input type="checkbox" id="outage" onchange="toggleOutage(this.checked)"> simulate AI outage</label>
+  </header>
+  <div class="banner" id="banner"></div>
+  <div id="msgs"></div>
+  <footer>
+    <label class="attach">🎤 Voice<input type="file" accept="audio/*,.ogg,.opus,.mp3,.wav,.m4a" onchange="sendFile('voice', this)"></label>
+    <label class="attach">📷 Photo<input type="file" accept="image/*" onchange="sendFile('image', this)"></label>
+    <input type="text" id="text" placeholder="Type a message" onkeydown="if(event.key==='Enter')sendText()">
+    <button onclick="sendText()">Send</button>
+  </footer>
+</main>
+<script>
+let phone = null, contacts = [], lastCount = -1;
+const esc = s => (s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const time = t => new Date(t * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+async function loadContacts() {
+  contacts = await (await fetch('/api/contacts')).json();
+  document.getElementById('contacts').innerHTML = contacts.map(c =>
+    `<div class="contact ${c.phone===phone?'active':''}" onclick="openPhone('${c.phone}')"><b>${esc(c.phone)}</b><span>${esc(c.label)} · ${esc(c.known_as)}</span></div>`).join('');
+}
+function openPhone(p) {
+  if (!p) return;
+  phone = p.trim(); lastCount = -1;
+  const c = contacts.find(x => x.phone === phone);
+  document.getElementById('who').textContent = phone;
+  const whosub = document.getElementById('whosub');
+  delete whosub.dataset.normal;
+  whosub.textContent = c ? `${c.label} · on record: ${c.known_as}` : 'New number';
+  document.getElementById('scenBtn').disabled = !(c && c.scenario);
+  loadContacts(); refresh();
+}
+function bubble(m) {
+  let body = '';
+  if (m.kind === 'voice') body = `<audio controls src="/media/${esc(m.file)}"></audio>`;
+  else if (m.kind === 'image') body = `<img src="/media/${esc(m.file)}" alt="photo">`;
+  else body = esc(m.text);
+  const cls = m.dir === 'in' ? 'in' : 'out' + (m.source === 'dispatcher' ? ' dispatcher' : '');
+  const who = m.dir === 'out' ? (m.source === 'dispatcher' ? 'Dispatcher (confirmed by a person)' : 'CHS assistant') : '';
+  const en = m.dir === 'out' && m.text_en && m.text_en !== m.text ? `<div class="en">EN: ${esc(m.text_en)}</div>` : '';
+  // WhatsApp's only signals: grey ticks = delivered (waiting in our queue), blue ticks = read (assistant picked it up)
+  const ticks = m.dir === 'in' ? `<span class="ticks ${m.state === 'queued' ? '' : 'read'}">✓✓</span>` : '';
+  return `<div class="bubble ${cls}">${body}${en}<div class="meta">${who ? who + ' · ' : ''}${time(m.at)}${ticks}</div></div>`;
+}
+async function refresh() {
+  if (!phone) return;
+  const r = await (await fetch('/api/conversation/' + encodeURIComponent(phone))).json();
+  const box = document.getElementById('msgs');
+  // "typing…" under the name while the assistant works, like the Cloud API's typing indicator
+  const sub = document.getElementById('whosub');
+  if (r.processing) { sub.dataset.normal ??= sub.textContent; sub.innerHTML = '<span class="typingnow">typing…</span>'; }
+  else if (sub.dataset.normal !== undefined) { sub.textContent = sub.dataset.normal; delete sub.dataset.normal; }
+  const html = r.messages.map(bubble).join('');
+  const sig = `${r.messages.length}/${r.queued}/${r.processing}`;
+  if (sig !== lastCount) { box.innerHTML = html; box.scrollTop = box.scrollHeight; lastCount = sig; }
+}
+async function post(form) {
+  if (!phone) { alert('Pick a contact first'); return; }
+  form.append('phone', phone);
+  const r = await fetch('/api/messages', {method:'POST', body: form});
+  if (!r.ok) alert((await r.json()).detail);
+  refresh(); loadContacts();
+}
+function sendText() {
+  const t = document.getElementById('text'); if (!t.value.trim()) return;
+  const f = new FormData(); f.append('kind','text'); f.append('text', t.value); t.value = ''; post(f);
+}
+function sendFile(kind, input) {
+  if (!input.files.length) return;
+  const f = new FormData(); f.append('kind', kind); f.append('file', input.files[0]); input.value = ''; post(f);
+}
+async function sendScenario() {
+  const c = contacts.find(x => x.phone === phone); if (!c || !c.scenario) return;
+  const s = await (await fetch('/api/scenario/' + c.scenario)).json();
+  for (const m of s.messages) {
+    const f = new FormData(); f.append('kind', m.type);
+    if (m.type === 'text') f.append('text', m.content); else f.append('sample_file', m.file);
+    await post(f);
+  }
+}
+async function toggleOutage(on) {
+  const s = await (await fetch(`/api/outage/openrouter/${on?1:0}`, {method:'POST'})).json();
+  await fetch(`/api/outage/jev/${on?1:0}`, {method:'POST'});
+  showStatus();
+}
+async function showStatus() {
+  const s = await (await fetch('/api/status')).json();
+  const b = document.getElementById('banner');
+  const notes = [];
+  if (s.llm_mode === 'replay') notes.push('Replay mode: only recorded scenario messages get AI answers; anything new behaves as if the AI were down.');
+  if (s.outage.length) notes.push('Simulated AI outage is ON.');
+  if (!s.desk_open) notes.push('Dispatcher desk is closed now (Mon-Fri 08:00-17:00 Dubai).');
+  b.style.display = notes.length ? 'block' : 'none'; b.textContent = notes.join(' ');
+  document.getElementById('outage').checked = s.outage.length > 0;
+}
+loadContacts(); showStatus(); setInterval(refresh, 1500); setInterval(showStatus, 5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "extract",
+ "response": {
+  "id": "gen-1796460526-Mhv407kNQaq6ehjXXF8T",
+  "object": "chat.completion",
+  "created": 1796460526,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"language\": \"en\",\n  \"usable\": true,\n  \"contact_name\": \"Dr Sara\",\n  \"company\": \"Harbourview Dental\",\n  \"site_or_location\": null,\n  \"serials_mentioned\": [\"VRF-HD-4410\"],\n  \"machine_description\": \"VRF outdoor unit\",\n  \"machine_candidates\": [\"VRF-HD-4410\"],\n  \"machine_confirmed\": null,\n  \"symptoms\": [\"treatment rooms are getting hot\"],\n  \"error_codes\": [\"E4\"],\n  \"since_when\": null,\n  \"business_impact\": \"They have patients from 2pm today\",\n  \"requested_time\": null,\n  \"summary_en\": \"Dr Sara from Harbourview Dental reports that their VRF outdoor unit (serial VRF-HD-4410) is displaying error code E4 and the treatment rooms are getting hot.\"\n}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a18zLD+N2LGOhhhdIEGXBhG+L2402lXiPjPfFWaahb613kRjUjovZBCfuiExSthDWVVW61ZkSt2J4PRouMItomGNXL3cGmefQjwAvGmQJEzmMg+j58KlvwBh78iOaU2gyqP95NPxbDhF1lCoUEZ5EQbWkn5iarcyLN0sKoPHHKSeA1vIKA==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1091,
+   "completion_tokens": 216,
+   "total_tokens": 1307,
+   "cost": 0.00162825,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00162825,
+    "upstream_inference_prompt_cost": 0.00081825,
+    "upstream_inference_completions_cost": 0.00081
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

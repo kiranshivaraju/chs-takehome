@@ -1,0 +1,347 @@
+[
+  {
+    "id": "K01",
+    "kind": "shared",
+    "want_shared": true,
+    "want_cause": [
+      "gateway or data pipeline fault"
+    ],
+    "jev": {
+      "cause": "gateway or data pipeline fault",
+      "cause_p": 0.76,
+      "shared": true,
+      "shared_p": 0.92,
+      "ms": 326
+    },
+    "llm": {
+      "cause": "gateway or data pipeline fault",
+      "shared": true,
+      "ms": 3043
+    }
+  },
+  {
+    "id": "K02",
+    "kind": "shared",
+    "want_shared": true,
+    "want_cause": [
+      "central chiller plant problem"
+    ],
+    "jev": {
+      "cause": "central chiller plant problem",
+      "cause_p": 0.84,
+      "shared": true,
+      "shared_p": 0.75,
+      "ms": 427
+    },
+    "llm": {
+      "cause": "central chiller plant problem",
+      "shared": true,
+      "ms": 2092
+    }
+  },
+  {
+    "id": "K03",
+    "kind": "shared",
+    "want_shared": true,
+    "want_cause": [
+      "software or decoding error"
+    ],
+    "jev": {
+      "cause": "software or decoding error",
+      "cause_p": 0.91,
+      "shared": true,
+      "shared_p": 0.76,
+      "ms": 295
+    },
+    "llm": {
+      "cause": "software or decoding error",
+      "shared": true,
+      "ms": 2790
+    }
+  },
+  {
+    "id": "K04",
+    "kind": "shared",
+    "want_shared": true,
+    "want_cause": [
+      "meter not commissioned or wrongly configured"
+    ],
+    "jev": {
+      "cause": "meter not commissioned or wrongly configured",
+      "cause_p": 0.46,
+      "shared": true,
+      "shared_p": 0.78,
+      "ms": 309
+    },
+    "llm": {
+      "cause": "meter not commissioned or wrongly configured",
+      "shared": true,
+      "ms": 2195
+    }
+  },
+  {
+    "id": "K05",
+    "kind": "shared",
+    "want_shared": true,
+    "want_cause": [
+      "gateway or data pipeline fault",
+      "software or decoding error"
+    ],
+    "jev": {
+      "cause": "gateway or data pipeline fault",
+      "cause_p": 0.86,
+      "shared": true,
+      "shared_p": 0.8,
+      "ms": 449
+    },
+    "llm": {
+      "cause": "gateway or data pipeline fault",
+      "shared": true,
+      "ms": 2459
+    }
+  },
+  {
+    "id": "K06",
+    "kind": "shared",
+    "want_shared": true,
+    "want_cause": [
+      "meter not commissioned or wrongly configured"
+    ],
+    "jev": {
+      "cause": "meter calculator fault",
+      "cause_p": 0.27,
+      "shared": true,
+      "shared_p": 0.85,
+      "ms": 307
+    },
+    "llm": {
+      "cause": "software or decoding error",
+      "shared": true,
+      "ms": 1945
+    }
+  },
+  {
+    "id": "K07",
+    "kind": "shared",
+    "want_shared": true,
+    "want_cause": [
+      "gateway or data pipeline fault"
+    ],
+    "jev": {
+      "cause": "gateway or data pipeline fault",
+      "cause_p": 0.91,
+      "shared": true,
+      "shared_p": 0.72,
+      "ms": 312
+    },
+    "llm": {
+      "cause": "gateway or data pipeline fault",
+      "shared": true,
+      "ms": 2403
+    }
+  },
+  {
+    "id": "K08",
+    "kind": "separate",
+    "want_shared": false,
+    "want_cause": [
+      "separate unrelated faults"
+    ],
+    "jev": {
+      "cause": "temperature sensor fault",
+      "cause_p": 0.3,
+      "shared": false,
+      "shared_p": 0.49,
+      "ms": 315
+    },
+    "llm": {
+      "cause": "separate unrelated faults",
+      "shared": false,
+      "ms": 2471
+    }
+  },
+  {
+    "id": "K09",
+    "kind": "separate",
+    "want_shared": false,
+    "want_cause": [
+      "separate unrelated faults"
+    ],
+    "jev": {
+      "cause": "meter calculator fault",
+      "cause_p": 0.54,
+      "shared": true,
+      "shared_p": 0.52,
+      "ms": 424
+    },
+    "llm": {
+      "cause": "separate unrelated faults",
+      "shared": false,
+      "ms": 1823
+    }
+  },
+  {
+    "id": "K10",
+    "kind": "separate",
+    "want_shared": false,
+    "want_cause": [
+      "separate unrelated faults"
+    ],
+    "jev": {
+      "cause": "separate unrelated faults",
+      "cause_p": 0.37,
+      "shared": false,
+      "shared_p": 0.4,
+      "ms": 428
+    },
+    "llm": {
+      "cause": "separate unrelated faults",
+      "shared": false,
+      "ms": 2788
+    }
+  },
+  {
+    "id": "K11",
+    "kind": "separate",
+    "want_shared": false,
+    "want_cause": [
+      "separate unrelated faults"
+    ],
+    "jev": {
+      "cause": "separate unrelated faults",
+      "cause_p": 0.48,
+      "shared": false,
+      "shared_p": 0.41,
+      "ms": 370
+    },
+    "llm": {
+      "cause": "separate unrelated faults",
+      "shared": false,
+      "ms": 2363
+    }
+  },
+  {
+    "id": "K12",
+    "kind": "single",
+    "want_shared": null,
+    "want_cause": [
+      "meter replaced or reset"
+    ],
+    "jev": {
+      "cause": "meter replaced or reset",
+      "cause_p": 0.76,
+      "shared": null,
+      "shared_p": null,
+      "ms": 277
+    },
+    "llm": {
+      "cause": "meter replaced or reset",
+      "shared": null,
+      "ms": 2326
+    }
+  },
+  {
+    "id": "K13",
+    "kind": "single",
+    "want_shared": null,
+    "want_cause": [
+      "temperature sensor fault"
+    ],
+    "jev": {
+      "cause": "temperature sensor fault",
+      "cause_p": 0.66,
+      "shared": null,
+      "shared_p": null,
+      "ms": 348
+    },
+    "llm": {
+      "cause": "temperature sensor fault",
+      "shared": null,
+      "ms": 2257
+    }
+  },
+  {
+    "id": "K14",
+    "kind": "single",
+    "want_shared": null,
+    "want_cause": [
+      "software or decoding error"
+    ],
+    "jev": {
+      "cause": "software or decoding error",
+      "cause_p": 0.81,
+      "shared": null,
+      "shared_p": null,
+      "ms": 295
+    },
+    "llm": {
+      "cause": "software or decoding error",
+      "shared": null,
+      "ms": 1797
+    }
+  },
+  {
+    "id": "K15",
+    "kind": "single",
+    "want_shared": null,
+    "want_cause": [
+      "meter calculator fault",
+      "meter not commissioned or wrongly configured"
+    ],
+    "jev": {
+      "cause": "meter calculator fault",
+      "cause_p": 0.89,
+      "shared": null,
+      "shared_p": null,
+      "ms": 297
+    },
+    "llm": {
+      "cause": "meter calculator fault",
+      "shared": null,
+      "ms": 3447
+    }
+  },
+  {
+    "id": "K16",
+    "kind": "single",
+    "want_shared": null,
+    "want_cause": [
+      "valve stuck open",
+      "cannot tell from this data"
+    ],
+    "jev": {
+      "cause": "valve stuck open",
+      "cause_p": 0.75,
+      "shared": null,
+      "shared_p": null,
+      "ms": 284
+    },
+    "llm": {
+      "cause": "valve stuck open",
+      "shared": null,
+      "ms": 2375
+    }
+  },
+  {
+    "id": "K17",
+    "kind": "ambiguous",
+    "want_shared": null,
+    "want_cause": [
+      "gateway or data pipeline fault",
+      "temperature sensor fault",
+      "cannot tell from this data"
+    ],
+    "jev": {
+      "cause": "software or decoding error",
+      "cause_p": 0.46,
+      "shared": true,
+      "shared_p": 0.63,
+      "ms": 312
+    },
+    "llm": {
+      "cause": "separate unrelated faults",
+      "shared": false,
+      "ms": 2460
+    }
+  }
+]

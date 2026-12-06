@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "partb_item",
+ "response": {
+  "id": "gen-1796556987-0RIU1c6qjZ17oxp1HLe5",
+  "object": "chat.completion",
+  "created": 1796556987,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"cause_judgement\": {\n    \"cause\": \"temperature sensor fault\",\n    \"why\": \"Meter MTR-E0405 triggered rule T1 for temperature out of range, indicating an impossible reading from a failed or disconnected sensor.\"\n  },\n  \"shared\": null,\n  \"possible_link\": {\n    \"item_id\": null,\n    \"why\": null\n  },\n  \"work_order\": {\n    \"to\": \"site team\",\n    \"title\": \"Inspect temperature sensor on meter MTR-E0405\",\n    \"what_to_check\": \"Check and reconnect or replace the temperature sensor.\",\n    \"where\": \"Block E, floor 4, unit E-405, meter MTR-E0405 (gateway GW-E4)\",\n    \"why_it_matters\": \"The bill is not affected, but the sensor requires inspection to resolve out-of-range temperature readings.\",\n    \"urgency\": \"low\"\n  }\n}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a18DW3q7AIu7bevugVeR9U2JMLJSUs+/lTDYUFbIt/uvwcDslfQrJrZAyKFTm1lnVdc50fCQXrL1BO7IDT7gr+s9/VXShcShTP3jeUTg4Pfq2+A4Yr7KP//yw8uN1FPRw8QA01sXIRPkxSnJtHuKF/MojGWVf42j2meQdlr7Vz+m0TMD3A==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1748,
+   "completion_tokens": 230,
+   "total_tokens": 1978,
+   "cost": 0.0021735,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0021735,
+    "upstream_inference_prompt_cost": 0.001311,
+    "upstream_inference_completions_cost": 0.0008625
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

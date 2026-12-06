@@ -1,0 +1,64 @@
+{
+ "provider": "openrouter",
+ "purpose": "urgency_second_opinion",
+ "response": {
+  "id": "gen-1796460546-6hMdITnnmdN13mJb3qYJ",
+  "object": "chat.completion",
+  "created": 1796460546,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "provisioned",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\"urgency\":\"P1\",\"hazard_now\":\"no\",\"reason\":\"Total loss of cooling risks stock spoilage in the kitchen.\"}",
+     "refusal": null,
+     "reasoning": "**Analyzing Cooling Failure**\n\nI'm currently focused on understanding the implications of the \"not cooling\" report. My initial thoughts revolve around the critical nature of cooling for product preservation, particularly in the kitchen/oven area. I'm also considering how this might align with policy P1, which addresses total loss of cooling with risk to stock or life.\n\n",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "**Analyzing Cooling Failure**\n\nI'm currently focused on understanding the implications of the \"not cooling\" report. My initial thoughts revolve around the critical nature of cooling for product preservation, particularly in the kitchen/oven area. I'm also considering how this might align with policy P1, which addresses total loss of cooling with risk to stock or life.\n\n",
+       "format": "google-gemini-v1",
+       "index": 0
+      },
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a19du5aPDvT2WtqGa50oOgTXIwUMYpkYcQZVhoktsERub/hqml13N9EHEbh01QbcnIIgm9mg8Ag319bTBq0sh83dhkNiXloFt12lamypV36k6/h1Az2AfwJOJWIfObAji18bphVAkwyEmvwKmTE0/7cx4x5rAMlWjSKhQOIPubzAaO2OqLBmOqgfNV7HUhBqhHxEcOU+D7MjFyOFCKv23xMTa8CifAdVW4e4Bu32J8slMyXjobaiZhFBpcRQpGBjyka6CNcPlMAuZXj3KgpxH4a6bmTNDc9fQR7dgUpagQcyvA0XVem7PT2nwYmRRkyfDJMuTgeXFpLmexOSU+vioji8n211UHgfTXvd0POKiTIf/ZrLy2cPwacox4PtzbgkHbq6M3oTSWurPG8EQuHe4TQNz6Khvz4lIaqT6SK0/uLPE69Kz5QFWDjCjMMzzpJb8pfbwepwPOdtcYf5PxRFLCcbhvBefRIzzut1ZBe9hsF5R62Ltx5ZqmQvWeHcufW1Ciu/YfCfPKjTyCek9+FceqzgH5agNHfZcqlMQWLMhYYvzfsDqnFFdg8fEQtCED9KpWvicMDhWQArRTILC9pzo9OCoMB48T5xHfCy0pAsxWI69gRGL3pZvhx9G9Mj+qslyZOAEBgoG4wFwNVvgpWQK8Ee7APMNx45vik8J6XtGJj0C2Mi0K8wQpUvugAZ8xuADYDthSUxUO4WNBDQoXwXYu7D1DHUxS8JfHEiGIvU2UBfjBBwa6Ggf1lg/zjTE0hBueRo/rAYjUhVdccyF3HDnkSzZb2P4k94EslXoPGXjK9NEI0koNPEuLfqjXLva1sDr2tWrfHuPCsxUCxOLegu9s9siMulv5V4I5cLzUgyB7tM9OxrBvj0aUmfVAw+qzUIfx6gxLCxgqlXLlCUhgvaWact12ZVmKjJ+A5pAWB9n6UTBzzzhmcmw2s5cXXl2ylTPAiDZRYWVFkQjtabO6grgamso2NxWJdyDjx/YeEHcxJ3338e+sDtQFi/MESnpn53iR6AsTls1GwxX+qVQ/nSFKz/qKZPGs8+ZmYnhek92xpT.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 1
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 396,
+   "completion_tokens": 168,
+   "total_tokens": 564,
+   "cost": 0.000927,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000927,
+    "upstream_inference_prompt_cost": 0.000297,
+    "upstream_inference_completions_cost": 0.00063
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 140,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

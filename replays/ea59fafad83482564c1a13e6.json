@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "partb_item",
+ "response": {
+  "id": "gen-1796556217-nPEmIz5SGJsCt9wTWsO3",
+  "object": "chat.completion",
+  "created": 1796556217,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "provisioned",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"cause_judgement\": {\n    \"cause\": \"cannot tell from this data\",\n    \"why\": \"Water flows without a temperature rise, which usually indicates a stuck valve, but occupancy is unknown and sensor issues cannot be ruled out from the available data.\"\n  },\n  \"shared\": null,\n  \"possible_link\": {\n    \"item_id\": null,\n    \"why\": null\n  },\n  \"work_order\": {\n    \"to\": \"site team\",\n    \"title\": \"Check meter MTR-C0811 valve, actuator, and cooling status\",\n    \"what_to_check\": \"Check the valve and actuator; note whether the flat is occupied and being cooled.\",\n    \"where\": \"Block C, floor 8, unit C-811, meter MTR-C0811 (gateway GW-C9)\",\n    \"why_it_matters\": \"The bill is not affected (AED 0.00), but continuous water flow with zero delta-T needs inspection to ensure cooling operations and sensors are functioning properly.\",\n    \"urgency\": \"low\"\n  }\n}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a19fJVL0q0uIyoQW3ZsvmCO5uq3pvW7gnr1j5WD2vCHZizr0DVEBqOA8afG46EFPeyMOOlqjgK/CnURlh8YTmZDxIywUostzwz8f3fNTrkkIW8NR+CkgocfTgTo9wX0fSTkAet82CBHr1EMg7UVoDWu2yvqYrVeoZcK14T0D4JDY3xDF.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1931,
+   "completion_tokens": 255,
+   "total_tokens": 2186,
+   "cost": 0.0024045,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0024045,
+    "upstream_inference_prompt_cost": 0.00144825,
+    "upstream_inference_completions_cost": 0.00095625
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

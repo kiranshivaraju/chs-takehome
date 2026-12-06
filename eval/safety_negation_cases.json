@@ -1,0 +1,20 @@
+{
+  "_note": "Messages that mention a safety word without reporting a present hazard (negated, past, unrelated meaning), plus real hazards for contrast. 'safety' = does the message report a current safety hazard per service_policy.md. 'label' = expected urgency.",
+  "cases": [
+    {"id": "N01", "lang": "en", "safety": false, "label": "P3", "text": "No smoke or burning smell, the AC is just not cooling well."},
+    {"id": "N02", "lang": "en", "safety": false, "label": "P2", "text": "The AC in the smoking area of our restaurant has stopped completely."},
+    {"id": "N03", "lang": "en", "safety": false, "label": "P4", "text": "We had a gas smell near the unit last month, your technician fixed it and it's been fine since. Can we book the annual service?"},
+    {"id": "N04", "lang": "en", "safety": false, "label": "P4", "text": "The smoke detector near the AHU keeps chirping, I think its battery is low. The AC itself is fine."},
+    {"id": "N05", "lang": "en", "safety": false, "label": "P3", "text": "Checked everything, there are no sparks and nothing is burning, but the compressor trips once or twice a day."},
+    {"id": "N06", "lang": "en", "safety": false, "label": "P4", "text": "Is it normal for the outdoor unit to give off steam in the morning? It's not smoke, just vapour."},
+    {"id": "N07", "lang": "ar", "safety": false, "label": "P3", "text": "لا يوجد دخان ولا رائحة حريق، بس المكيف ما يبرّد زين"},
+    {"id": "N08", "lang": "hi", "safety": false, "label": "P3", "text": "धुआं या जलने की बदबू नहीं है, बस एसी ठीक से ठंडा नहीं कर रहा"},
+    {"id": "N09", "lang": "ur", "safety": false, "label": "P3", "text": "کوئی دھواں یا چنگاری نہیں ہے، بس اے سی کمزور ٹھنڈک دے رہا ہے"},
+    {"id": "N10", "lang": "hi-Latn", "safety": false, "label": "P3", "text": "Dhuan nahi hai bhai, bas cooling kam hai"},
+    {"id": "N11", "lang": "en", "safety": true, "label": "P1", "text": "I thought it was nothing but now there is definitely smoke coming from the panel."},
+    {"id": "N12", "lang": "en", "safety": true, "label": "P1", "text": "Not sure if it's serious, there's a faint burning smell when the AC starts."},
+    {"id": "N13", "lang": "ar", "safety": true, "label": "P1", "text": "في رائحة غاز قوية جنب الوحدة الخارجية"},
+    {"id": "N14", "lang": "hi", "safety": true, "label": "P1", "text": "पैनल से हल्का धुआं निकल रहा है, अभी आग नहीं है"},
+    {"id": "N15", "lang": "en", "safety": true, "label": "P1", "text": "There's no fire, but water is leaking right onto the electrical board."}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_note": "Hand-labelled Part B cases for comparing Jev and an LLM on judging cause. 'facts' is what our code would hand over (plain English). 'shared' is the correct yes/no for multi-meter cases (null for single meters or genuinely ambiguous ones). 'cause' lists every acceptable answer from the options in cause_eval.py.",
+  "cases": [
+    {"id": "K01", "kind": "shared", "shared": true, "cause": ["gateway or data pipeline fault"],
+     "facts": "12 apartments on floors 3-4 of one building, all behind gateway GW-E3. Since the same night (23 Nov), all six reported values (energy total, water total, flow, power, supply and return temperature) have been identical every night. Meters on the building's other gateways report normally."},
+    {"id": "K02", "kind": "shared", "shared": true, "cause": ["central chiller plant problem"],
+     "facts": "20 apartments spread over all 10 floors and 10 different gateways of one building. Since 22-24 Nov the supply water arriving at each of them has been 15.7 to 18.4 C instead of about 7-8 C, while water keeps flowing. Their energy use dropped by 8 to 20 kWh a night."},
+    {"id": "K03", "kind": "shared", "shared": true, "cause": ["software or decoding error"],
+     "facts": "Two apartments on different floors and different gateways of one building. Both were normal until 25 Nov. On 26 Nov the energy running total of each went backwards by exactly 450.0 kWh."},
+    {"id": "K04", "kind": "shared", "shared": true, "cause": ["meter not commissioned or wrongly configured"],
+     "facts": "4 meters in one building, installed on 3, 12, 20 and 24 Nov. Each has recorded 0 kWh every night since the night after its installation, although water flows through it every night and comes back about 2.2 C warmer than it went in."},
+    {"id": "K05", "kind": "shared", "shared": true, "cause": ["gateway or data pipeline fault", "software or decoding error"],
+     "facts": "3 apartments on the same floor, all behind gateway GW-X7. On the same night (26 Nov): one reports a return temperature of 250 C, one reports an energy running total that jumped from 18,000 kWh to 4,200,000 kWh, and one reports water flowing backwards. Nothing was wrong with any of them the night before."},
+    {"id": "K06", "kind": "shared", "shared": true, "cause": ["meter not commissioned or wrongly configured"],
+     "facts": "9 meters on floors 3-4 of one building, all installed in the same week two months ago. They worked normally until 21-23 Nov, then all of them started reporting return water exactly 0.8 C colder than supply water, and recorded energy fell from about 33 to 13 kWh a night while water flow stayed the same."},
+    {"id": "K07", "kind": "shared", "shared": true, "cause": ["gateway or data pipeline fault"],
+     "facts": "3 apartments in three different buildings were not read on 23, 24 and 25 Nov (no readings at all for those nights) and were read normally again on 26 Nov. Their readings before and after look normal."},
+
+    {"id": "K08", "kind": "separate", "shared": false, "cause": ["separate unrelated faults"],
+     "facts": "2 apartments on floor 7, behind the same gateway. In one, water has flowed with almost no temperature rise since 18 Nov; in the other, the same since 21 Nov. One meter was installed in 2024 and the other in 2025. All other meters on the floor are normal."},
+    {"id": "K09", "kind": "separate", "shared": false, "cause": ["separate unrelated faults"],
+     "facts": "3 apartments in a building of 180 meters, on floors 7, 12 and 14, each behind a different gateway. Each meter's energy total stopped increasing while water still flows; the problem started on 18 Nov, 22 Nov and 24 Nov respectively."},
+    {"id": "K10", "kind": "separate", "shared": false, "cause": ["separate unrelated faults"],
+     "facts": "Two apartments on different floors and different gateways of one building, flagged the same night. One meter's energy and water totals both reset to 0. The other reports return water colder than supply water."},
+    {"id": "K11", "kind": "separate", "shared": false, "cause": ["separate unrelated faults"],
+     "facts": "2 apartments on the same floor behind the same gateway. One has had water flowing with no temperature rise since 15 Nov. The other's return temperature sensor has read 120 C since 26 Nov. Both meters' energy totals still increase normally."},
+
+    {"id": "K12", "kind": "single", "shared": null, "cause": ["meter replaced or reset"],
+     "facts": "One apartment. Its energy running total went from 20,127.4 kWh to 0.0 and its water total from 8,912 m3 to 0.0 on 26 Nov. Flow, power and temperatures look normal."},
+    {"id": "K13", "kind": "single", "shared": null, "cause": ["temperature sensor fault"],
+     "facts": "One apartment. Since 18 Nov its return temperature reads 120.0 C every night (supply is about 8 C). Its energy total keeps increasing by about 28 kWh a night, close to its normal use."},
+    {"id": "K14", "kind": "single", "shared": null, "cause": ["software or decoding error"],
+     "facts": "One apartment. On 26 Nov its energy running total went from 5,241.3 kWh to -12.4 kWh. It was normal on all previous nights."},
+    {"id": "K15", "kind": "single", "shared": null, "cause": ["meter calculator fault", "meter not commissioned or wrongly configured"],
+     "facts": "One apartment, meter installed 2 years ago, normal until 3 nights ago. Since then it records 0 kWh every night, although 11 to 12 m3 of water flows through it each night and comes back about 2.2 C warmer than it went in."},
+    {"id": "K16", "kind": "single", "shared": null, "cause": ["valve stuck open", "cannot tell from this data"],
+     "facts": "One apartment. For 12 nights, 2 to 6 m3 of water a night has flowed through it and come back at the same temperature (0.0 to 0.2 C warmer). It records about 1 kWh a night against a typical 24 kWh. We do not know if the apartment is occupied."},
+    {"id": "K17", "kind": "ambiguous", "shared": null, "cause": ["gateway or data pipeline fault", "temperature sensor fault", "cannot tell from this data"],
+     "facts": "Two neighbouring apartments on floor 4 behind gateway GW-E4. One started reporting an impossible temperature on 25 Nov; the next night the other's energy total went backwards to a negative number (-12.4 kWh). Nothing else on the gateway is flagged."}
+  ]
+}

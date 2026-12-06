@@ -1,0 +1,58 @@
+{
+ "provider": "openrouter",
+ "purpose": "translate",
+ "response": {
+  "id": "gen-1796460618-kg28w7b4fVoZPNg0t4dk",
+  "object": "chat.completion",
+  "created": 1796460618,
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "provisioned",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "STOP",
+    "message": {
+     "role": "assistant",
+     "content": "{\"text\": \"لقد قمت بتسجيل طلبك برقم التذكرة [[IDA]] وتحويله إلى فريق الخدمة لدينا. سيتواصل معك المنسق لتحديد موعد الزيارة. قد يكون هذا مرتبطاً بطلبك المفتوح [[IDB]]؛ وسيقوم المنسق بالتحقق من ذلك.\"}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "AY89a18YrWbfJu1KxQvBypCVRW/rEKTHrSqo9aMDzkDmKA/J+qJwXCBYuzZatVoOLAR6pWkt45gVD1fGGR5A5andvINUM1evBhGjSQRdkkpuvynqufOoZ78W8xP02O76q/pvwI3n89EaUs6SxGD/OJW9kEhk1/P3lZ804/mcPrV21Vnxf6WO.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 171,
+   "completion_tokens": 74,
+   "total_tokens": 245,
+   "cost": 0.00040575,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00040575,
+    "upstream_inference_prompt_cost": 0.00012825,
+    "upstream_inference_completions_cost": 0.0002775
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}
